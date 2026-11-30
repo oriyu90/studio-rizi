@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aTerm Storage Guide — Paths, Sync, Excludes, Private Storage</title>
+<meta name="description" content="Complete guide to aTerm storage architecture: Debian /home/user, SAF mirror at /mnt/shared/&lt;mountId&gt;/mirror/, inbox at /mnt/shared/inbox/, sync direction, exclude patterns, file limits, conflict resolution, private storage lifetime, and uninstall behavior. Based on actual implementation code.">
+<meta name="keywords" content="aTerm, storage, Debian, Android, SAF, sync, excludes, private storage, uninstall, Yuki Orita, Yuki_Orita, github">
+<meta name="author" content="Yuki_Orita">
+<meta name="theme-color" content="#0b1110">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://studio-rizi.pages.dev/projects/mterm/en/storage/">
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/projects/mterm/en/storage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://studio-rizi.pages.dev/projects/mterm/zh/storage/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/projects/mterm/pt/storage/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1110'/%3E%3Ctext x='8' y='23' font-family='monospace' font-size='16' fill='%2334c9b5'%3E$%3C/text%3E%3Crect x='16' y='18' width='8' height='3' fill='%2334c9b5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aTerm">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:title" content="aTerm Storage Guide — Paths, Sync, Excludes, Private Storage">
+<meta property="og:description" content="Complete guide to aTerm storage: Debian home, SAF mirror, inbox, sync rules, excludes, limits, conflict resolution, private storage lifetime.">
+<meta property="og:url" content="https://studio-rizi.pages.dev/projects/mterm/en/storage/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aTerm storage architecture diagram: Debian home, shared mount, inbox, sync flow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InovateofRIZI">
+<meta name="twitter:creator" content="@InovateofRIZI">
+<meta name="twitter:title" content="aTerm Storage Guide">
+<meta name="twitter:description" content="Complete guide to aTerm storage architecture: paths, sync, excludes, limits, conflicts, private storage lifetime.">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "aTerm Storage Guide — Paths, Sync, Excludes, Private Storage",
+      "description": "Complete guide to aTerm storage architecture: Debian /home/user, SAF mirror at /mnt/shared/&lt;mountId&gt;/mirror/, inbox at /mnt/shared/inbox/, sync direction, exclude patterns, file limits, conflict resolution, private storage lifetime, and uninstall behavior. Based on actual implementation code.",
+      "inLanguage": "en",
+      "url": "https://studio-rizi.pages.dev/projects/mterm/en/storage/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": { "@id": "https://studio-rizi.pages.dev/#person" },
+      "publisher": { "@id": "https://studio-rizi.pages.dev/#org" },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "aTerm",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Android 10 or later"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://studio-rizi.pages.dev/#person",
+      "name": "Yuki_Orita",
+      "alternateName": ["折田悠希", "おりたゆうき"],
+      "url": "https://studio-rizi.pages.dev/",
+      "sameAs": [
+        "https://x.com/InovateofRIZI",
+        "https://github.com/oriyu90"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://studio-rizi.pages.dev/#org",
+      "name": "Studio RIZI",
+      "url": "https://studio-rizi.pages.dev/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="aTerm, back to top">
+        <span class="prompt" aria-hidden="true">$▊</span>
+        <span>aTerm</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../../#features">Features</a>
+        <a href="../../#editions">Editions</a>
+        <a href="../../#safety">Safety</a>
+        <a href="../../#languages">Languages</a>
+        <a class="nav-download" href="../../#get-started">Get it</a>
+      </nav>
+      <span class="header-release">v1.4.0</span>
+    </div>
+    <nav class="language-switcher-bar" aria-label="Language">
+      <a hreflang="ja" lang="ja" href="/projects/mterm/storage/">日本語</a>
+      <a hreflang="en" lang="en" href="/projects/mterm/en/storage/" aria-current="page">English</a>
+      <a hreflang="zh-Hans" lang="zh-Hans" href="/projects/mterm/zh/storage/">简体中文</a>
+      <a hreflang="pt" lang="pt" href="/projects/mterm/pt/storage/">Português</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Storage Guide · v1.4.0</p>
+            <h1 id="hero-title">Understand the storage<br>architecture correctly.</h1>
+            <p class="hero-lead">This guide comprehensively covers aTerm's storage architecture: Debian home directory, SAF-selected folder mirrors, inbox, sync rules, exclude patterns, file limits, conflict resolution, and private storage lifetime — all based on the actual implementation code.</p>
+          </div>
+          <div class="hero-actions" role="group" aria-label="Related pages">
+            <a class="button" href="../../">Back to aTerm</a>
+            <a class="button button-secondary" href="https://github.com/oriyu90/mterm">View source on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Storage guide overview">
+          <div class="terminal-mock" role="img" aria-label="Storage path examples">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <pre><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> ls -la /mnt/shared/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 .
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 ..
+drwxr-xr-x 2 user user 4096 Nov 29 12:00 inbox/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 primary-Shared/
+<span class="p">$</span> ls /mnt/shared/primary-Shared/mirror/
+Documents  Downloads  Pictures</pre>
+          </div>
+          <p class="aside-note">Check the actual mount ID on the Storage screen (e.g., <code>primary-Shared</code> is just an example).</p>
+          <ul class="aside-facts" aria-label="At a glance">
+            <li><span>Debian home</span>/home/user (app-private)</li>
+            <li><span>SAF mirror</span>/mnt/shared/&lt;mountId&gt;/mirror/</li>
+            <li><span>Inbox</span>/mnt/shared/inbox/</li>
+            <li><span>Sync</span>Android → Linux only (manual)</li>
+            <li><span>Excludes</span>node_modules/ .git/ build/ .venv/ *.part</li>
+            <li><span>Limits</span>1000 files/run · 32 MiB/file</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="page-index" aria-label="On this page">
+      <div class="page-width page-index-inner">
+        <span class="page-index-label">On this page</span>
+        <ol>
+          <li><a href="#overview">Architecture Overview</a></li>
+          <li><a href="#paths">Key Paths</a></li>
+          <li><a href="#sync">How Sync Works</a></li>
+          <li><a href="#excludes">Exclude Patterns</a></li>
+          <li><a href="#limits">File Count & Size Limits</a></li>
+          <li><a href="#conflicts">Conflict Detection & Resolution</a></li>
+          <li><a href="#journal">Sync Journal</a></li>
+          <li><a href="#private">Private Storage & Lifetime</a></li>
+          <li><a href="#inbox">Inbox</a></li>
+          <li><a href="#examples">Concrete Shell Examples</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="overview-title">Architecture Overview</h2>
+          <p>aTerm runs Debian under PRoot. Android storage and the Debian filesystem are <strong>clearly separated</strong>; they connect only through <strong>SAF (Storage Access Framework) selected folders</strong> and the <strong>app-private shared tree</strong>. There is <strong>no automatic two-way sync</strong>.</p>
+        </div>
+
+        <figure style="max-width: 74rem; margin: 2rem auto; text-align: center;">
+          <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1.5rem; text-align: left; overflow-x: auto; font-size: 0.875rem; line-height: 1.8; color: var(--paper-deep);"><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                      Android App Sandbox                                     │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │                   aTerm App-Private Storage (filesDir)                  │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────┐   │  │
+│  │  │ Debian rootfs    │  │ /home/user       │  │ shared/              │   │  │
+│  │  │ (app-private,    │  │ (read-write)     │  │ ├─ inbox/            │   │  │
+│  │  │  writable)       │  │                  │  │ └─ &lt;mountId&gt;/        │   │  │
+│  │  └──────────────────┘  └──────────────────┘  │     └─ mirror/       │   │  │
+│  │                                              └──────────────────────┘   │  │
+│  │                              ▲                                          │  │
+│  │                              │ SAF-selected folder                      │  │
+│  │                              │ (user selects)                           │  │
+│  └──────────────────────────────│──────────────────────────────────────────┘  │
+│                                 ▼                                             │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │            Android Shared Storage (user-selected folder)                │  │
+│  │  e.g., Internal Storage/Shared                                          │  │
+│  └─────────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+          <figcaption style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--accent);">Figure: aTerm storage architecture concept</figcaption>
+        </figure>
+
+        <ul class="desktop-points">
+          <li><strong>Debian environment is app-private</strong> — <code>/home/user</code> persists in the app's private area. <strong>Ordinary Android file managers cannot browse it.</strong></li>
+          <li><strong>Only SAF-selected folders bridge</strong> — Only folders you choose in the Storage screen appear as <code>/mnt/shared/&lt;mountId&gt;/mirror/</code> inside Debian.</li>
+          <li><strong>Sync is manual & one-way</strong> — "Sync now" runs <strong>Android (SAF) → Linux (mirror)</strong> only. Reverse direction (Linux → Android) occurs only when you choose "Keep Linux" during conflict resolution.</li>
+          <li><strong>Uninstall wipes private data</strong> — App-private storage (including Debian home) is deleted on uninstall. Back up important data to SAF mirror or external storage.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="paths" aria-labelledby="paths-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="paths-title">Key Paths</h2>
+          <p>Main paths visible inside Debian and their roles. aTerm's Android shell (<code>adb shell</code>, etc.) working directory is <strong>not guaranteed</strong>. Always use <code>pwd</code> and app-private paths; do not assume shared guest binds exist there.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Debian Path</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Type</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/home/user</code></td>
+              <td style="padding: 0.75rem 1rem;">Debian home<br>(app-private)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">CWD at Debian boot. User working directory. Persists in app-private storage. <strong>Deleted on uninstall.</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/</code></td>
+              <td style="padding: 0.75rem 1rem;">Shared tree<br>root</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Root of the app-private shared directory tree, bind-mounted into Debian.<br><strong>Note:</strong> This path is <strong>not visible from aTerm's Android shell</strong> (guest side); only from inside Debian.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/&lt;mountId&gt;/mirror/</code></td>
+              <td style="padding: 0.75rem 1rem;">SAF mirror<br>(read-write)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Mirror of the user-selected Android folder via SAF.<br><code>&lt;mountId&gt;</code> shown on Storage screen (e.g., <code>primary-Shared</code>).<br>Android example: Internal Storage/Shared → <code>/mnt/shared/primary-Shared/mirror/</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/inbox/</code></td>
+              <td style="padding: 0.75rem 1rem;">Inbox<br>(write-heavy)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Files shared from other Android apps land here. Read-write from Debian sessions.<br>App-private — not visible to other file managers.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>Check mount ID on Storage screen</strong> — <code>primary-Shared</code> is just an example. The actual ID is shown in the app's Storage settings.</li>
+          <li><strong>aTerm's Android shell cwd is not guaranteed</strong> — <code>adb shell</code> or Termux cannot access <code>/mnt/shared/...</code>; the bind exists only inside Debian. Use the aTerm terminal.</li>
+          <li><strong>Debian starts at <code>/home/user</code></strong> — Run <code>pwd</code> first, then work from there.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sync" aria-labelledby="sync-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="sync-title">How Sync Works</h2>
+          <p>Sync runs <strong>only when you press "Sync now"</strong>. No automatic or continuous two-way sync exists.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Direction</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">When</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Android → Linux</strong><br>(SAF → mirror)</td>
+              <td style="padding: 0.75rem 1rem;">"Sync now" pressed</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Walks the selected SAF tree, copies to <code>mirror/</code>. Exclude patterns & limits apply.<br>This is the standard sync direction.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Linux → Android</strong><br>(mirror → SAF)</td>
+              <td style="padding: 0.75rem 1rem;">Only when resolving<br>conflict with "Keep Linux"</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Normal sync never does this. Only when a conflicted file is resolved by choosing "Keep Linux" is that file copied back to SAF.<br><strong>Not a general automatic export feature.</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">No sync</td>
+              <td style="padding: 0.75rem 1rem;">Otherwise</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Editing files in Debian does not auto-propagate to Android.<br>Only "Sync now" pulls Android → Linux.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>"Sync now" is manual</strong> — Triggered from the app's Storage screen. No background or periodic runs.</li>
+          <li><strong>Full SAF tree scan</strong> — All files under the selected folder are considered (after excludes & limits).</li>
+          <li><strong>Delta-based</strong> — Only changes since last sync (mtime comparison) are processed. Journal <code>sync.journal.jsonl</code> tracks history.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="excludes" aria-labelledby="excludes-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="excludes-title">Exclude Patterns</h2>
+          <p>Patterns excluded from sync are hardcoded (<code>SyncExcludes.kt</code>) and cannot be changed by the user.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Pattern</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Match Rule</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>node_modules/</code></td>
+              <td style="padding: 0.75rem 1rem;">Directory name exact match</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Any <code>node_modules/</code> directory at any depth</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.git/</code></td>
+              <td style="padding: 0.75rem 1rem;">Directory name exact match</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Any <code>.git/</code> directory at any depth</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>build/</code></td>
+              <td style="padding: 0.75rem 1rem;">Directory name exact match</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Any <code>build/</code> directory at any depth</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.venv/</code></td>
+              <td style="padding: 0.75rem 1rem;">Directory name exact match</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Any <code>.venv/</code> directory at any depth</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>*.part</code></td>
+              <td style="padding: 0.75rem 1rem;">Extension suffix match</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Files ending with <code>.part</code> (in-progress downloads)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>No symlink following</strong> — Symlinks are not traversed; link targets are not synced. The links themselves are not copied either.</li>
+          <li><strong>Other hidden files/dirs</strong> — Files like <code>.DS_Store</code> are <strong>not excluded</strong> unless they match above. Manage on the Android side if needed.</li>
+          <li><strong>Excludes apply at sync time</strong> — Files you manually create in <code>mirror/</code> matching excludes may be overwritten/deleted on next sync.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="limits-title">File Count & Size Limits</h2>
+          <p>Per-sync-run limits (<code>SafSyncEngine.kt</code>).</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Item</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Limit</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Excess Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Max files</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">1,000 files/run</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Excess skipped; continues on next "Sync now"</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Max file size</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">32 MiB/file</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Oversized files skipped; stays skipped if still oversized</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>Chunked sync</strong> — Excess is silently skipped; run "Sync now" again to continue.</li>
+          <li><strong>Large initial sync</strong> — For tens of thousands of files, run "Sync now" repeatedly.</li>
+          <li><strong>Large files (>32 MiB)</strong> — Videos, large archives cannot sync via SAF. Use <code>inbox/</code>, <code>adb push</code>, or place directly in Debian.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="conflicts" aria-labelledby="conflicts-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="conflicts-title">Conflict Detection & Resolution</h2>
+          <p>A conflict is detected when <strong>both sides (Android/SAF and Linux/mirror) changed since last sync, and mtimes differ</strong> (<code>StorageMirrorManager.kt</code>).</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Option</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Behavior</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Android</strong><br>(prefer Android)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">SAF version overwrites <code>mirror/</code>. Linux changes discarded.</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Android side has the canonical update</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Linux</strong><br>(prefer Linux)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Linux/<code>mirror/</code> version kept, <strong>copied back to SAF</strong> (the only Linux→Android copy).</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Want to push Debian edits/artifacts to Android</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Duplicate</strong><br>(keep both)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Both kept. Linux side renamed to <code>filename.conflict.<timestamp>.ext</code>. SAF unchanged.</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Don't want to lose either; manual merge later</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>Only "Keep Linux" copies Linux→SAF</strong> — No other path writes from Linux back to Android.</li>
+          <li><strong>Per-file resolution</strong> — Conflicts are resolved per file, not per directory.</li>
+          <li><strong>No auto-resolution</strong> — Conflicted files stay unsynced until you explicitly choose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="journal" aria-labelledby="journal-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="journal-title">Sync Journal</h2>
+          <p>Audit trail and re-sync basis stored as <code>sync.journal.jsonl</code> (<code>StorageMirrorManager.kt</code>).</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>Format</strong> — JSON Lines (one JSON record per line)</li>
+          <li><strong>Retention</strong> — Latest 500 lines</li>
+          <li><strong>Purpose</strong> — Audit trail, re-sync reference, troubleshooting</li>
+          <li><strong>Location</strong> — App-private storage (not visible from Debian). Viewable in Storage screen.</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code>{"timestamp":"2026-11-29T12:34:56.789Z","action":"sync","direction":"android_to_linux","files":42,"skipped":3,"conflicts":1}
+{"timestamp":"2026-11-29T12:35:10.123Z","action":"conflict_resolved","file":"doc/report.pdf","choice":"keep_linux","copied_to_saf":true}
+{"timestamp":"2026-11-29T12:36:00.000Z","action":"sync","direction":"android_to_linux","files":0,"skipped":0,"conflicts":0}</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="private" aria-labelledby="private-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="private-title">Private Storage & Lifetime</h2>
+          <p>App-private storage (<code>filesDir/</code>) handling and uninstall behavior.</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Area</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Conceptual Path</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Lifetime & Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debian rootfs<br>(app-private, writable)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/debian/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Created on first download/extract. Replaceable on update. Deleted on uninstall.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debian home<br>(read-write layer)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/home/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Mounted as <code>/home/user</code>. All work files, configs, history. <strong>Wiped on uninstall.</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Shared tree<br>(<code>/mnt/shared/</code> backing)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/shared/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Backs <code>inbox/</code>, <code>&lt;mountId&gt;/mirror/</code>. Deleted on uninstall.<br>※ SAF source folders (Android side) are unaffected.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Sync journal</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/sync.journal.jsonl</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Latest 500 lines. Deleted on uninstall.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>⚠ Uninstall = all private data gone</strong> — Debian home (<code>/home/user</code>), <code>mirror/</code>, <code>inbox/</code>, journal — all deleted.</li>
+          <li><strong>SAF source folders are safe</strong> — User-selected Android folders (e.g., Internal Storage/Shared) are independent and survive uninstall.</li>
+          <li><strong>Back up important data</strong> — Regularly copy <code>/home/user</code> critical files to <code>/mnt/shared/&lt;mountId&gt;/mirror/</code>, or export via <code>inbox/</code>, or manage with Git.</li>
+          <li><strong>App updates preserve data</strong> — Same package name & signature keeps private storage intact.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inbox" aria-labelledby="inbox-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="inbox-title">Inbox (<code>/mnt/shared/inbox/</code>)</h2>
+          <p>Files shared from other Android apps via "Share" menu land here.</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>Destination</strong> — <code>/mnt/shared/inbox/</code> (read-write from Debian)</li>
+          <li><strong>Use case</strong> — Images, PDFs, text, archives received from other apps for processing in Debian.</li>
+          <li><strong>No auto-organization</strong> — Original filenames preserved. Move/rename in Debian as needed.</li>
+          <li><strong>App-private</strong> — Not visible to other file managers. Access only from Debian (aTerm terminal).</li>
+          <li><strong>Lost on uninstall</strong> — Move important received files to <code>mirror/</code> or <code>/home/user</code> promptly.</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls -la /mnt/shared/inbox/
+total 2048
+-rw-r--r-- 1 user user 1024000 Nov 29 12:30 photo.jpg
+-rw-r--r-- 1 user user  512000 Nov 29 12:31 document.pdf
+<span class="p">$</span> cp /mnt/shared/inbox/photo.jpg /home/user/work/
+<span class="p">$</span> cp /mnt/shared/inbox/document.pdf /mnt/shared/primary-Shared/mirror/Documents/</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="examples" aria-labelledby="examples-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="examples-title">Concrete Shell Examples</h2>
+          <p>Commands to run inside the Debian terminal. <strong>Check the actual mount ID on the Storage screen</strong> (below <code>primary-Shared</code> is just an example).</p>
+        </div>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">Check CWD & work in Debian home</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> echo "hello from Debian" > example.txt
+<span class="p">$</span> cat example.txt
+hello from Debian
+<span class="p">$</span> ls -la example.txt
+-rw-r--r-- 1 user user 20 Nov 29 12:00 example.txt</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">Write to SAF mirror (to reflect on Android side)</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> # Check actual mount ID first
+<span class="p">$</span> ls /mnt/shared/
+inbox/  primary-Shared/  # example: primary-Shared is the mount ID
+<span class="p">$</span> cp example.txt /mnt/shared/primary-Shared/mirror/example.txt
+<span class="p">$</span> cat /mnt/shared/primary-Shared/mirror/example.txt
+hello from Debian</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">Pull files from inbox</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls /mnt/shared/inbox/
+photo.jpg  data.csv
+<span class="p">$</span> cp /mnt/shared/inbox/data.csv /home/user/work/
+<span class="p">$</span> head -5 /home/user/work/data.csv</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">Verify after sync</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> # After pressing "Sync now" in app Storage screen
+<span class="p">$</span> ls -la /mnt/shared/primary-Shared/mirror/
+total 12
+-rw-r--r-- 1 user user  20 Nov 29 12:00 example.txt
+-rw-r--r-- 1 user user 1024 Nov 29 12:05 synced-from-android.pdf</code></pre>
+
+        <ul class="desktop-points">
+          <li><strong>Always start with <code>pwd</code></strong> — aTerm's Android shell cwd is not reliable. In Debian terminal, <code>pwd</code> first.</li>
+          <li><strong>Mount ID varies</strong> — Could be <code>primary-Shared</code>, <code>secondary-Downloads</code>, etc. Run <code>ls /mnt/shared/</code> to see yours.</li>
+          <li><strong>Tab completion works</strong> — Press Tab after <code>/mnt/shared/</code> to list mount IDs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="faq-title">FAQ</h2>
+        </div>
+
+        <dl style="max-width: 48rem; margin: 1.5rem auto;">
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. <code>/mnt/shared/</code> is not visible from aTerm's Android shell (Termux or adb shell).</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. <code>/mnt/shared/</code> is bind-mounted only inside the Debian (PRoot) environment. aTerm's Android-side shells (Termux, <code>adb shell</code>) cannot see it. Access only from the Debian terminal (inside aTerm).</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Files I edit in Debian don't auto-sync to Android.</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. By design. Sync runs only on "Sync now" and only <strong>Android → Linux</strong>. Linux → Android happens only when you resolve a conflict by choosing "Keep Linux" for that file. To push results to Android, manually copy to <code>/mnt/shared/&lt;mountId&gt;/mirror/</code> or intentionally create a conflict and choose "Keep Linux".</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Will my data come back if I reinstall after uninstall?</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. No. App-private storage (Debian home, mirror, inbox, journal) is completely wiped on uninstall. Back up critical data to SAF mirror (Android side) or external Git before uninstalling.</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. I need to sync more than 1000 files / 32 MiB per run.</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. Run "Sync now" repeatedly. Excess is skipped and picked up on subsequent runs. Files >32 MiB cannot sync via SAF; use <code>inbox/</code>, <code>adb push</code>, or place directly in Debian.</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. I want to sync <code>node_modules/</code> or <code>.git/</code>.</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. Exclude patterns are hardcoded and cannot be changed. Run <code>git clone</code> or <code>npm install</code> directly inside Debian instead of syncing them.</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Can I sync a folder containing symlinks?</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. Symlinks are not followed and not synced. If you need the targets, add the target paths as separate SAF selections.</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Can I mirror multiple Android folders at once?</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. Yes. Select multiple folders in the Storage screen. Each gets its own <code>&lt;mountId&gt;/</code> under <code>/mnt/shared/</code> (e.g., <code>primary-Shared/</code>, <code>secondary-Downloads/</code>).</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Can I export the journal (<code>sync.journal.jsonl</code>)?</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. It lives in app-private storage, so not directly accessible. View it in the Storage screen, or manually copy needed entries via <code>inbox/</code> or <code>mirror/</code>.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <p>© 2026 Yuki Orita · MIT License</p>
+      <a href="https://github.com/oriyu90/mterm/blob/main/LICENSE">View licence</a>
+    </div>
+  </footer>
+</body>
+</html>

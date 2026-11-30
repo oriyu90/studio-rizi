@@ -182,7 +182,8 @@
       "name": "mterm",
       "repository": "https://github.com/oriyu90/mterm",
       "url": "https://studio-rizi.pages.dev/projects/mterm/",
-      "hosted": true
+      "hosted": true,
+      "version": "1.4.0"
     },
     {
       "slug": "nami-viewer",

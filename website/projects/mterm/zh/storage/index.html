@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aTerm 存储指南 — 路径、同步、排除、私有存储</title>
+<meta name="description" content="aTerm 存储架构完整指南：Debian /home/user、SAF 镜像 /mnt/shared/&lt;mountId&gt;/mirror/、收件箱 /mnt/shared/inbox/、同步方向、排除模式、文件限制、冲突解决、私有存储生命周期、卸载行为。基于实际实现代码。">
+<meta name="keywords" content="aTerm, 存储, storage, Debian, Android, SAF, 同步, 排除, 私有存储, 卸载, 折田悠希, Yuki_Orita, github">
+<meta name="author" content="Yuki_Orita">
+<meta name="theme-color" content="#0b1110">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://studio-rizi.pages.dev/projects/mterm/zh/storage/">
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/projects/mterm/en/storage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://studio-rizi.pages.dev/projects/mterm/zh/storage/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/projects/mterm/pt/storage/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1110'/%3E%3Ctext x='8' y='23' font-family='monospace' font-size='16' fill='%2334c9b5'%3E$%3C/text%3E%3Crect x='16' y='18' width='8' height='3' fill='%2334c9b5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aTerm">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:title" content="aTerm 存储指南 — 路径、同步、排除、私有存储">
+<meta property="og:description" content="aTerm 存储架构完整指南：Debian 主目录、SAF 镜像、收件箱、同步规则、排除模式、文件限制、冲突解决、私有存储生命周期。">
+<meta property="og:url" content="https://studio-rizi.pages.dev/projects/mterm/zh/storage/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aTerm 存储架构图：Debian 主目录、共享挂载、收件箱、同步流程">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InovateofRIZI">
+<meta name="twitter:creator" content="@InovateofRIZI">
+<meta name="twitter:title" content="aTerm 存储指南">
+<meta name="twitter:description" content="aTerm 存储架构完整指南：路径、同步、排除、限制、冲突、私有存储生命周期。">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "aTerm 存储指南 — 路径、同步、排除、私有存储",
+      "description": "aTerm 存储架构完整指南：Debian /home/user、SAF 镜像 /mnt/shared/&lt;mountId&gt;/mirror/、收件箱 /mnt/shared/inbox/、同步方向、排除模式、文件限制、冲突解决、私有存储生命周期、卸载行为。基于实际实现代码。",
+      "inLanguage": "zh-CN",
+      "url": "https://studio-rizi.pages.dev/projects/mterm/zh/storage/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": { "@id": "https://studio-rizi.pages.dev/#person" },
+      "publisher": { "@id": "https://studio-rizi.pages.dev/#org" },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "aTerm",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Android 10 or later"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://studio-rizi.pages.dev/#person",
+      "name": "Yuki_Orita",
+      "alternateName": ["折田悠希", "おりたゆうき"],
+      "url": "https://studio-rizi.pages.dev/",
+      "sameAs": [
+        "https://x.com/InovateofRIZI",
+        "https://github.com/oriyu90"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://studio-rizi.pages.dev/#org",
+      "name": "Studio RIZI",
+      "url": "https://studio-rizi.pages.dev/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="回到 aTerm 顶部">
+        <span class="prompt" aria-hidden="true">$▊</span>
+        <span>aTerm</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../#features">功能</a>
+        <a href="../../#editions">版本</a>
+        <a href="../../#safety">安全</a>
+        <a href="../../#languages">语言</a>
+        <a class="nav-download" href="../../#get-started">获取</a>
+      </nav>
+      <span class="header-release">v1.4.0</span>
+    </div>
+    <nav class="language-switcher-bar" aria-label="语言切换">
+      <a hreflang="ja" lang="ja" href="/projects/mterm/storage/">日本語</a>
+      <a hreflang="en" lang="en" href="/projects/mterm/en/storage/">English</a>
+      <a hreflang="zh-Hans" lang="zh-Hans" href="/projects/mterm/zh/storage/" aria-current="page">简体中文</a>
+      <a hreflang="pt" lang="pt" href="/projects/mterm/pt/storage/">Português</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Storage Guide · v1.4.0</p>
+            <h1 id="hero-title">正确理解<br>存储架构。</h1>
+            <p class="hero-lead">本指南全面涵盖 aTerm 的存储架构：Debian 主目录、SAF 选择文件夹镜像、收件箱、同步规则、排除模式、文件限制、冲突解决、私有存储生命周期——全部基于实际实现代码。</p>
+          </div>
+          <div class="hero-actions" role="group" aria-label="相关页面">
+            <a class="button" href="../../">返回 aTerm 主页</a>
+            <a class="button button-secondary" href="https://github.com/oriyu90/mterm">在 GitHub 查看源码</a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="存储指南概览">
+          <div class="terminal-mock" role="img" aria-label="存储路径示例">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <pre><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> ls -la /mnt/shared/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 .
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 ..
+drwxr-xr-x 2 user user 4096 Nov 29 12:00 inbox/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 primary-Shared/
+<span class="p">$</span> ls /mnt/shared/primary-Shared/mirror/
+Documents  Downloads  Pictures</pre>
+          </div>
+          <p class="aside-note">实际的挂载 ID 请在存储画面确认（<code>primary-Shared</code> 仅为示例）。</p>
+          <ul class="aside-facts" aria-label="概览">
+            <li><span>Debian 主目录</span>/home/user（应用私有）</li>
+            <li><span>SAF 镜像</span>/mnt/shared/&lt;mountId&gt;/mirror/</li>
+            <li><span>收件箱</span>/mnt/shared/inbox/</li>
+            <li><span>同步</span>仅 Android → Linux（手动）</li>
+            <li><span>排除</span>node_modules/ .git/ build/ .venv/ *.part</li>
+            <li><span>限制</span>1000 文件/次 · 32 MiB/文件</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="page-index" aria-label="本页导航">
+      <div class="page-width page-index-inner">
+        <span class="page-index-label">本页内容</span>
+        <ol>
+          <li><a href="#overview">架构总览</a></li>
+          <li><a href="#paths">关键路径</a></li>
+          <li><a href="#sync">同步机制</a></li>
+          <li><a href="#excludes">排除模式</a></li>
+          <li><a href="#limits">文件数与大小限制</a></li>
+          <li><a href="#conflicts">冲突检测与解决</a></li>
+          <li><a href="#journal">同步日志</a></li>
+          <li><a href="#private">私有存储与生命周期</a></li>
+          <li><a href="#inbox">收件箱</a></li>
+          <li><a href="#examples">具体 Shell 示例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="overview-title">架构总览</h2>
+          <p>aTerm 在 PRoot 下运行 Debian。Android 存储与 Debian 文件系统 <strong>明确分离</strong>；仅通过 <strong>SAF（存储访问框架）选择的文件夹</strong> 和 <strong>应用私有共享树</strong> 连接。<strong>不存在自动双向同步</strong>。</p>
+        </div>
+
+        <figure style="max-width: 74rem; margin: 2rem auto; text-align: center;">
+          <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1.5rem; text-align: left; overflow-x: auto; font-size: 0.875rem; line-height: 1.8; color: var(--paper-deep);"><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                      Android 应用沙盒                                        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │                   aTerm 应用私有存储 (filesDir)                          │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────┐   │  │
+│  │  │ Debian rootfs    │  │ /home/user       │  │ shared/              │   │  │
+│  │  │ (app-private,    │  │ (读写层)         │  │ ├─ inbox/            │   │  │
+│  │  │  writable)       │  │                  │  │ └─ &lt;mountId&gt;/        │   │  │
+│  │  └──────────────────┘  └──────────────────┘  │     └─ mirror/       │   │  │
+│  │                                              └──────────────────────┘   │  │
+│  │                              ▲                                          │  │
+│  │                              │ SAF 选择文件夹                           │  │
+│  │                              │ (用户选择)                               │  │
+│  └──────────────────────────────│──────────────────────────────────────────┘  │
+│                                 ▼                                             │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │            Android 共享存储（用户选择的文件夹）                          │  │
+│  │  例：内部存储/Shared                                                    │  │
+│  └─────────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+          <figcaption style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--accent);">图：aTerm 存储架构概念图</figcaption>
+        </figure>
+
+        <ul class="desktop-points">
+          <li><strong>Debian 环境是应用私有</strong> — <code>/home/user</code> 持久化在应用私有区域。<strong>普通 Android 文件管理应用无法浏览。</strong></li>
+          <li><strong>仅 SAF 选择的文件夹桥接</strong> — 只有在存储画面选择的文件夹，才会作为 <code>/mnt/shared/&lt;mountId&gt;/mirror/</code> 出现在 Debian 中。</li>
+          <li><strong>同步为手动单向</strong> — "Sync now" 仅执行 <strong>Android (SAF) → Linux (mirror)</strong>。反向（Linux → Android）仅在冲突解决时选择 "Keep Linux" 才发生。</li>
+          <li><strong>卸载会清除私有数据</strong> — 应用私有存储（含 Debian 主目录）在卸载时删除。重要数据请备份到 SAF 镜像或外部存储。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="paths" aria-labelledby="paths-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="paths-title">关键路径</h2>
+          <p>Debian 内可见的主要路径及其作用。aTerm的 Android shell（<code>adb shell</code>等）的当前目录 <strong>不保证</strong>。请务必用 <code>pwd</code> 确认，使用应用私有路径；不要假设共享客户端绑定存在于那里。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Debian 路径</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">类型</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/home/user</code></td>
+              <td style="padding: 0.75rem 1rem;">Debian 主目录<br>(应用私有)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Debian 启动时的 CWD。用户工作目录。持久化在应用私有存储。<strong>卸载时删除。</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/</code></td>
+              <td style="padding: 0.75rem 1rem;">共享树<br>根目录</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">应用私有共享目录树的根，绑定挂载到 Debian。<br><strong>注意：</strong>此路径 <strong>在 aTerm 的 Android shell（客户端侧）不可见</strong>；仅 Debian 内可见。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/&lt;mountId&gt;/mirror/</code></td>
+              <td style="padding: 0.75rem 1rem;">SAF 镜像<br>(可读写)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">用户通过 SAF 选择的 Android 文件夹的镜像。<br><code>&lt;mountId&gt;</code> 在存储画面显示（例：<code>primary-Shared</code>）。<br>Android 端示例：内部存储/Shared → <code>/mnt/shared/primary-Shared/mirror/</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/inbox/</code></td>
+              <td style="padding: 0.75rem 1rem;">收件箱<br>(写入为主)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">其他应用通过"分享"发送的文件落地目录。Debian 会话可读写。<br>应用私有——其他文件管理应用不可见。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>在存储画面确认挂载 ID</strong> — <code>primary-Shared</code> 仅为示例。实际 ID 在应用的存储设置画面显示。</li>
+          <li><strong>aTerm 的 Android shell cwd 不固定</strong> — <code>adb shell</code> 或 Termux 无法访问 <code>/mnt/shared/...</code>；绑定仅存在于 Debian 内。请使用 aTerm 终端。</li>
+          <li><strong>Debian 从 <code>/home/user</code> 启动</strong> — 先运行 <code>pwd</code> 确认，再开始工作。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sync" aria-labelledby="sync-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="sync-title">同步机制</h2>
+          <p>同步 <strong>仅在按下 "Sync now" 按钮时</strong> 执行。不存在自动或持续的双向同步。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">方向</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">触发时机</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">行为</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Android → Linux</strong><br>(SAF → mirror)</td>
+              <td style="padding: 0.75rem 1rem;">按下 "Sync now"</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">遍历选定的 SAF 树，复制到 <code>mirror/</code>。应用排除模式与限制。<br>这是标准同步方向。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Linux → Android</strong><br>(mirror → SAF)</td>
+              <td style="padding: 0.75rem 1rem;">仅冲突解决选<br>"Keep Linux" 时</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">普通同步从不执行此方向。仅当冲突文件选择 "Keep Linux" 时，才将该文件复制回 SAF。<br><strong>非通用自动导出功能。</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">不同步</td>
+              <td style="padding: 0.75rem 1rem;">其他情况</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">在 Debian 编辑文件不会自动传播到 Android。<br>仅 "Sync now" 拉取 Android → Linux。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>"Sync now" 为手动操作</strong> — 从应用的存储画面触发。无后台或定期执行。</li>
+          <li><strong>全量扫描 SAF 树</strong> — 选定文件夹下所有文件参与考虑（应用排除与限制后）。</li>
+          <li><strong>增量式</strong> — 仅处理上次同步后的变更（mtime 比较）。日志 <code>sync.journal.jsonl</code> 记录历史。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="excludes" aria-labelledby="excludes-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="excludes-title">排除模式</h2>
+          <p>同步排除模式硬编码在代码中（<code>SyncExcludes.kt</code>），用户无法更改。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">模式</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">匹配规则</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>node_modules/</code></td>
+              <td style="padding: 0.75rem 1rem;">目录名完全匹配</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意深度的 <code>node_modules/</code> 目录</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.git/</code></td>
+              <td style="padding: 0.75rem 1rem;">目录名完全匹配</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意深度的 <code>.git/</code> 目录</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>build/</code></td>
+              <td style="padding: 0.75rem 1rem;">目录名完全匹配</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意深度的 <code>build/</code> 目录</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.venv/</code></td>
+              <td style="padding: 0.75rem 1rem;">目录名完全匹配</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意深度的 <code>.venv/</code> 目录</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>*.part</code></td>
+              <td style="padding: 0.75rem 1rem;">扩展名后缀匹配</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">以 <code>.part</code> 结尾的文件（下载中文件等）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>不跟随符号链接</strong> — 不遍历链接目标；链接本身也不复制。</li>
+          <li><strong>其他隐藏文件/目录</strong> — 如 <code>.DS_Store</code> 等 <strong>不排除</strong>（除非匹配上述模式）。如有需要请在 Android 端整理。</li>
+          <li><strong>排除仅在同步时生效</strong> — 你在 <code>mirror/</code> 手动创建的匹配排除模式的文件，下次同步可能被覆盖或删除。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="limits-title">文件数与大小限制</h2>
+          <p>单次同步运行的限制（<code>SafSyncEngine.kt</code>）。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">项目</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">限制值</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">超限行为</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">最大文件数</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">1,000 文件/次</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">超限部分跳过（下次 "Sync now" 继续）</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">最大文件大小</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">32 MiB/文件</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">超大文件跳过（若仍超大则持续跳过）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>分块同步</strong> — 超限静默跳过；再次 "Sync now" 继续处理。</li>
+          <li><strong>大量文件初次同步</strong> — 数万文件时，多次执行 "Sync now" 直到完成。</li>
+          <li><strong>大文件 (>32 MiB)</strong> — 视频、巨大压缩包无法经 SAF 同步。请用 <code>inbox/</code>、<code>adb push</code> 或直接放入 Debian。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="conflicts" aria-labelledby="conflicts-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="conflicts-title">冲突检测与解决</h2>
+          <p>当 <strong>双方（Android/SAF 侧 与 Linux/mirror 侧）自上次同步后均有修改，且 mtime 不同</strong> 时判定为冲突（<code>StorageMirrorManager.kt</code>）。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">选项</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">行为</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Android</strong><br>(优先 Android)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">SAF 版本覆盖 <code>mirror/</code>。Linux 侧修改丢弃。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Android 侧为权威更新时</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Linux</strong><br>(优先 Linux)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">保留 Linux/<code>mirror/</code> 版本，<strong>复制回 SAF</strong>（唯一的 Linux→Android 拷贝）。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">想将 Debian 编辑/生成物推送到 Android</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Duplicate</strong><br>(双方保留)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">双方保留。Linux 侧重命名为 <code>filename.conflict.<timestamp>.ext</code>。SAF 侧不变。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">不想丢失任何一方，稍后手动合并</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>仅 "Keep Linux" 执行 Linux→SAF 拷贝</strong> — 除此选项外，Linux 侧修改完全不反映到 Android。</li>
+          <li><strong>按文件解决</strong> — 冲突按单个文件判定解决，非目录级。</li>
+          <li><strong>无自动解决</strong> — 用户显式选择前，冲突文件不参与同步（下次仍提示）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="journal" aria-labelledby="journal-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="journal-title">同步日志</h2>
+          <p>作为审计追踪与再同步基准，保存 <code>sync.journal.jsonl</code>（<code>StorageMirrorManager.kt</code>）。</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>格式</strong> — JSON Lines（每行一条 JSON 记录）</li>
+          <li><strong>保留行数</strong> — 最新 500 行</li>
+          <li><strong>用途</strong> — 审计追踪、再同步参考、故障排查</li>
+          <li><strong>位置</strong> — 应用私有存储内（Debian 不可见）。存储画面可查看。</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code>{"timestamp":"2026-11-29T12:34:56.789Z","action":"sync","direction":"android_to_linux","files":42,"skipped":3,"conflicts":1}
+{"timestamp":"2026-11-29T12:35:10.123Z","action":"conflict_resolved","file":"doc/report.pdf","choice":"keep_linux","copied_to_saf":true}
+{"timestamp":"2026-11-29T12:36:00.000Z","action":"sync","direction":"android_to_linux","files":0,"skipped":0,"conflicts":0}</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="private" aria-labelledby="private-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="private-title">私有存储与生命周期</h2>
+          <p>应用私有存储（<code>filesDir/</code> 下）的处理与卸载行为。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">区域</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">概念路径</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">生命周期与备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debian rootfs<br>(app-private, writable)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/debian/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">首次下载解压时创建。更新时可替换。卸载时删除。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debian 主目录<br>(读写层)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/home/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">挂载为 <code>/home/user</code>。所有工作文件、配置、历史均在此。<strong>卸载彻底消失。</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">共享树<br>(<code>/mnt/shared/</code> 实体)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/shared/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);"><code>inbox/</code>、<code>&lt;mountId&gt;/mirror/</code> 的实体。卸载删除。<br>※ SAF 源文件夹（Android 侧）不受影响。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">同步日志</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/sync.journal.jsonl</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">最新 500 行。卸载删除。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>⚠ 卸载 = 所有私有数据消失</strong> — Debian 主目录（<code>/home/user</code>）、<code>mirror/</code>、<code>inbox/</code>、日志全部删除。</li>
+          <li><strong>SAF 源文件夹安全</strong> — 用户选择的 Android 文件夹（如内部存储/Shared）独立于应用，卸载不影响。</li>
+          <li><strong>重要数据务必备份</strong> — 定期将 <code>/home/user</code> 关键文件复制到 <code>/mnt/shared/&lt;mountId&gt;/mirror/</code>，或经 <code>inbox/</code> 导出，或用 Git 管理。</li>
+          <li><strong>应用更新保留数据</strong> — 同包名同签名的更新会保留私有存储。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inbox" aria-labelledby="inbox-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="inbox-title">收件箱（<code>/mnt/shared/inbox/</code>）</h2>
+          <p>其他 Android 应用通过"分享"菜单发送的文件会落地到这里。</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>落地目录</strong> — <code>/mnt/shared/inbox/</code>（Debian 可读写）</li>
+          <li><strong>用途</strong> — 接收其他应用分享的图片、PDF、文本、压缩包等，在 Debian 侧处理。</li>
+          <li><strong>无自动整理</strong> — 保持原文件名。按需在 Debian 侧移动/重命名。</li>
+          <li><strong>应用私有</strong> — 其他文件管理应用不可见。仅 Debian 内部（aTerm 终端）可访问。</li>
+          <li><strong>卸载消失</strong> — 重要接收文件请尽快移至 <code>mirror/</code> 或 <code>/home/user</code>。</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls -la /mnt/shared/inbox/
+total 2048
+-rw-r--r-- 1 user user 1024000 Nov 29 12:30 photo.jpg
+-rw-r--r-- 1 user user  512000 Nov 29 12:31 document.pdf
+<span class="p">$</span> cp /mnt/shared/inbox/photo.jpg /home/user/work/
+<span class="p">$</span> cp /mnt/shared/inbox/document.pdf /mnt/shared/primary-Shared/mirror/Documents/</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="examples" aria-labelledby="examples-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="examples-title">具体 Shell 示例</h2>
+          <p>在 Debian 终端内执行的命令示例。<strong>实际挂载 ID 请在存储画面确认</strong>（下文 <code>primary-Shared</code> 仅为示例）。</p>
+        </div>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">确认当前目录与 Debian 主目录操作</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> echo "hello from Debian" > example.txt
+<span class="p">$</span> cat example.txt
+hello from Debian
+<span class="p">$</span> ls -la example.txt
+-rw-r--r-- 1 user user 20 Nov 29 12:00 example.txt</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">写入 SAF 镜像（需反映到 Android 侧时）</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> # 先确认实际挂载 ID
+<span class="p">$</span> ls /mnt/shared/
+inbox/  primary-Shared/  # 例：primary-Shared 为挂载 ID
+<span class="p">$</span> cp example.txt /mnt/shared/primary-Shared/mirror/example.txt
+<span class="p">$</span> cat /mnt/shared/primary-Shared/mirror/example.txt
+hello from Debian</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">从收件箱取文件</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls /mnt/shared/inbox/
+photo.jpg  data.csv
+<span class="p">$</span> cp /mnt/shared/inbox/data.csv /home/user/work/
+<span class="p">$</span> head -5 /home/user/work/data.csv</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">同步后确认</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> # 在应用存储画面执行 "Sync now" 后
+<span class="p">$</span> ls -la /mnt/shared/primary-Shared/mirror/
+total 12
+-rw-r--r-- 1 user user  20 Nov 29 12:00 example.txt
+-rw-r--r-- 1 user user 1024 Nov 29 12:05 synced-from-android.pdf</code></pre>
+
+        <ul class="desktop-points">
+          <li><strong>必先 <code>pwd</code></strong> — aTerm 的 Android shell cwd 不可靠。Debian 终端内先 <code>pwd</code>。</li>
+          <li><strong>挂载 ID 可变</strong> — 可能是 <code>primary-Shared</code>、<code>secondary-Downloads</code> 等。用 <code>ls /mnt/shared/</code> 确认。</li>
+          <li><strong>Tab 补全可用</strong> — <code>/mnt/shared/</code> 后按 Tab 列出候选。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="faq-title">常见问题</h2>
+        </div>
+
+        <dl style="max-width: 48rem; margin: 1.5rem auto;">
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. <code>/mnt/shared/</code> 在 aTerm 的 Android shell（Termux 或 adb shell）里不可见。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. <code>/mnt/shared/</code> 仅绑定挂载在 Debian (PRoot) 环境内。aTerm 的 Android 侧 shell（Termux、<code>adb shell</code>）无法看到。仅可从 Debian 终端（aTerm 应用内）访问。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 在 Debian 编辑的文件不同步到 Android。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 设计如此。同步仅在按下 "Sync now" 时执行，且仅 <strong>Android → Linux</strong> 方向。Linux → Android 仅在冲突解决选 "Keep Linux" 时针对该文件发生。要推送成果到 Android，请手动复制到 <code>/mnt/shared/&lt;mountId&gt;/mirror/</code>，或刻意制造冲突并选 "Keep Linux" 解决。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 卸载后重装数据能恢复吗？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 不能。应用私有存储（Debian 主目录、mirror、inbox、日志）卸载时完全清除。卸载前请务必将关键数据备份到 SAF 镜像（Android 侧）或外部 Git。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 需要同步超过 1000 文件 / 32 MiB 单次限制。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 多次执行 "Sync now"。超限部分跳过，下次继续。>32 MiB 文件无法经 SAF 同步；请用 <code>inbox/</code>、<code>adb push</code> 或直接放入 Debian。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 想同步 <code>node_modules/</code> 或 <code>.git/</code>。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 排除模式硬编码不可改。请在 Debian 内直接 <code>git clone</code> 或 <code>npm install</code>，而非同步这些目录。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 含符号链接的文件夹能同步吗？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 符号链接不跟随、不同步。如需链接目标内容，请将目标路径单独作为 SAF 选择添加。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 能同时镜像多个 Android 文件夹吗？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 可以。存储画面可多选。每个获得独立的 <code>&lt;mountId&gt;/</code>（如 <code>primary-Shared/</code>、<code>secondary-Downloads/</code>）挂载在 <code>/mnt/shared/</code> 下。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 能导出日志（<code>sync.journal.jsonl</code>）吗？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 位于应用私有存储，无法直接取出。可在存储画面查看，或手动将所需条目经 <code>inbox/</code> 或 <code>mirror/</code> 导出。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <p>© 2026 Yuki Orita · MIT License</p>
+      <a href="https://github.com/oriyu90/mterm/blob/main/LICENSE">查看许可</a>
+    </div>
+  </footer>
+</body>
+</html>

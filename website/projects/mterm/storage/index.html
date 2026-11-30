@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aTerm ストレージガイド — パス・同期・除外・プライベートストレージ</title>
+<meta name="description" content="aTerm（エーターム）のストレージ構成を解説。Debianの/home/user、共有マウント/mnt/shared/&lt;mountId&gt;/mirror/、インボックス/mnt/shared/inbox/、同期方向、除外パターン、ファイル上限、競合解決、プライベートストレージ、アンインストール時の挙動まで。">
+<meta name="keywords" content="aTerm, エーターム, ストレージ, storage, Debian, Android, SAF, 同期, 除外, プライベートストレージ, アンインストール, 折田悠希, おりたゆうき, Yuki_Orita">
+<meta name="author" content="Yuki_Orita">
+<meta name="theme-color" content="#0b1110">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/projects/mterm/en/storage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://studio-rizi.pages.dev/projects/mterm/zh/storage/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/projects/mterm/pt/storage/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1110'/%3E%3Ctext x='8' y='23' font-family='monospace' font-size='16' fill='%2334c9b5'%3E$%3C/text%3E%3Crect x='16' y='18' width='8' height='3' fill='%2334c9b5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="aTerm">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:title" content="aTerm ストレージガイド — パス・同期・除外・プライベートストレージ">
+<meta property="og:description" content="aTermのストレージ構成を完全解説。Debianホーム、SAFマウント、インボックス、同期ルール、除外、上限、競合解決、プライベート領域の寿命まで。">
+<meta property="og:url" content="https://studio-rizi.pages.dev/projects/mterm/storage/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aTermストレージ構成図：Debianホーム・共有マウント・インボックス・同期フロー">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InovateofRIZI">
+<meta name="twitter:creator" content="@InovateofRIZI">
+<meta name="twitter:title" content="aTerm ストレージガイド">
+<meta name="twitter:description" content="aTermのストレージ構成を完全解説。パス、同期、除外、上限、競合解決、プライベート領域の寿命。">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/projects/mterm/assets/og.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "aTerm ストレージガイド — パス・同期・除外・プライベートストレージ",
+      "description": "aTerm（エーターム）のストレージ構成を解説。Debianの/home/user、共有マウント/mnt/shared/&lt;mountId&gt;/mirror/、インボックス/mnt/shared/inbox/、同期方向、除外パターン、ファイル上限、競合解決、プライベートストレージ、アンインストール時の挙動まで。",
+      "inLanguage": "ja",
+      "url": "https://studio-rizi.pages.dev/projects/mterm/storage/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": { "@id": "https://studio-rizi.pages.dev/#person" },
+      "publisher": { "@id": "https://studio-rizi.pages.dev/#org" },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "aTerm",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Android 10 or later"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://studio-rizi.pages.dev/#person",
+      "name": "Yuki_Orita",
+      "alternateName": ["折田悠希", "おりたゆうき"],
+      "url": "https://studio-rizi.pages.dev/",
+      "sameAs": [
+        "https://x.com/InovateofRIZI",
+        "https://github.com/oriyu90"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://studio-rizi.pages.dev/#org",
+      "name": "Studio RIZI",
+      "url": "https://studio-rizi.pages.dev/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="aTerm トップへ">
+        <span class="prompt" aria-hidden="true">$▊</span>
+        <span>aTerm</span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="../#features">機能</a>
+        <a href="../#editions">エディション</a>
+        <a href="../#safety">安全性</a>
+        <a href="../#languages">対応言語</a>
+        <a class="nav-download" href="../#get-started">入手する</a>
+      </nav>
+      <span class="header-release">v1.4.0</span>
+    </div>
+    <nav class="language-switcher-bar" aria-label="言語切り替え">
+      <a hreflang="ja" lang="ja" href="/projects/mterm/storage/" aria-current="page">日本語</a>
+      <a hreflang="en" lang="en" href="/projects/mterm/en/storage/">English</a>
+      <a hreflang="zh-Hans" lang="zh-Hans" href="/projects/mterm/zh/storage/">简体中文</a>
+      <a hreflang="pt" lang="pt" href="/projects/mterm/pt/storage/">Português</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div>
+            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Storage Guide · v1.4.0</p>
+            <h1 id="hero-title">ストレージ構成を、<br>正しく理解する。</h1>
+            <p class="hero-lead">aTerm（エーターム）におけるDebianホーム、SAF選択フォルダのミラー、インボックス、同期ルール、除外パターン、ファイル上限、競合解決、プライベートストレージの寿命までを網羅的に解説します。コードベースの実態に基づく正確な仕様です。</p>
+          </div>
+          <div class="hero-actions" role="group" aria-label="関連ページ">
+            <a class="button" href="../">aTermトップへ戻る</a>
+            <a class="button button-secondary" href="https://github.com/oriyu90/mterm">GitHubでソースを見る</a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="ストレージガイド概要">
+          <div class="terminal-mock" role="img" aria-label="ストレージパスの例">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <pre><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> ls -la /mnt/shared/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 .
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 ..
+drwxr-xr-x 2 user user 4096 Nov 29 12:00 inbox/
+drwxr-xr-x 3 user user 4096 Nov 29 12:00 primary-Shared/
+<span class="p">$</span> ls /mnt/shared/primary-Shared/mirror/
+Documents  Downloads  Pictures</pre>
+          </div>
+          <p class="aside-note">実際のマウントIDはストレージ画面で確認してください（例: <code>primary-Shared</code> は一例）。</p>
+          <ul class="aside-facts" aria-label="概要">
+            <li><span>Debianホーム</span>/home/user（アプリ私有）</li>
+            <li><span>SAFミラー</span>/mnt/shared/&lt;mountId&gt;/mirror/</li>
+            <li><span>インボックス</span>/mnt/shared/inbox/</li>
+            <li><span>同期</span>Android → Linux のみ（手動）</li>
+            <li><span>除外</span>node_modules/ .git/ build/ .venv/ *.part</li>
+            <li><span>上限</span>1000ファイル/回・32MiB/ファイル</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="page-index" aria-label="ページ内目次">
+      <div class="page-width page-index-inner">
+        <span class="page-index-label">このページの案内</span>
+        <ol>
+          <li><a href="#overview">全体像</a></li>
+          <li><a href="#paths">主要パス一覧</a></li>
+          <li><a href="#sync">同期の仕組み</a></li>
+          <li><a href="#excludes">除外パターン</a></li>
+          <li><a href="#limits">ファイル数・サイズ上限</a></li>
+          <li><a href="#conflicts">競合検出と解決</a></li>
+          <li><a href="#journal">同期ジャーナル</a></li>
+          <li><a href="#private">プライベートストレージと寿命</a></li>
+          <li><a href="#inbox">インボックス</a></li>
+          <li><a href="#examples">具体的なシェル例</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="overview-title">ストレージ全体像</h2>
+          <p>aTermはPRoot環境下でDebianを動作させます。AndroidのストレージとDebianのファイルシステムは <strong>明確に分離</strong> されており、連携は <strong>SAF（Storage Access Framework）で選択されたフォルダ</strong> と <strong>アプリ私有の共有ツリー</strong> を通じて行われます。自動的な双方向同期はありません。</p>
+        </div>
+
+        <figure style="max-width: 74rem; margin: 2rem auto; text-align: center;">
+          <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1.5rem; text-align: left; overflow-x: auto; font-size: 0.875rem; line-height: 1.8; color: var(--paper-deep);"><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                         Android アプリ・サンドボックス                         │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │                    aTerm アプリ私有ストレージ (filesDir)                  │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────┐   │  │
+│  │  │ Debian rootfs    │  │ /home/user       │  │ shared/              │   │  │
+│  │  │ (app-private,    │  │ (read-write層)   │  │ ├─ inbox/            │   │  │
+│  │  │  writable)       │  │                  │  │ └─ &lt;mountId&gt;/        │   │  │
+│  │  └──────────────────┘  └──────────────────┘  │     └─ mirror/       │   │  │
+│  │                                              └──────────────────────┘   │  │
+│  │                              ▲                                          │  │
+│  │                              │ SAF選択フォルダ                          │  │
+│  │                              │ (ユーザーが選択)                         │  │
+│  └──────────────────────────────│──────────────────────────────────────────┘  │
+│                                 ▼                                             │
+│  ┌─────────────────────────────────────────────────────────────────────────┐  │
+│  │              Android 共有ストレージ（ユーザー選択フォルダ）               │  │
+│  │  例: 内部ストレージ/Shared 等                                            │  │
+│  └─────────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+          <figcaption style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--accent);">図: aTermストレージ構成の概念図</figcaption>
+        </figure>
+
+        <ul class="desktop-points">
+          <li><strong>Debian環境はアプリ私有</strong> — <code>/home/user</code> 以下はアプリのプライベート領域に永続化されます。通常のAndroidファイル管理アプリからは <strong>見えません</strong>。</li>
+          <li><strong>SAF選択フォルダだけがブリッジ</strong> — ユーザーがストレージ画面で選択したAndroid側フォルダのみ、<code>/mnt/shared/&lt;mountId&gt;/mirror/</code> としてDebianから読み書き可能になります。</li>
+          <li><strong>同期は手動・単方向</strong> — 「Sync now」で <strong>Android（SAF）→ Linux（mirror）</strong> のみ実行されます。逆方向（Linux→Android）は競合解決時の「Keep Linux」選択時のみ発生します。</li>
+          <li><strong>アンインストールで私有データ消失</strong> — アプリ私有ストレージ（Debianホーム含む）はアンインストール時に削除されます。重要データはSAFミラー或いは外部バックアップへ。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="paths" aria-labelledby="paths-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="paths-title">主要パス一覧</h2>
+          <p>Debian環境内から見える主要なパスとその役割です。aTermのAndroidシェル（<code>adb shell</code>等）からのカレントディレクトリは保証されません。必ず <code>pwd</code> で確認し、アプリ私有パスを使用してください。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">Debian側パス</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">種別</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">内容・備考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/home/user</code></td>
+              <td style="padding: 0.75rem 1rem;">Debianホーム<br>(アプリ私有)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Debian起動時のCWD。ユーザーの作業ディレクトリ。アプリ私有ストレージに永続化。アンインストールで消失。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/</code></td>
+              <td style="padding: 0.75rem 1rem;">共有ツリー<br>ルート</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">アプリ私有の共有ディレクトリツリーのルート。Debianにバインドマウントされる。<br><strong>注意</strong>: aTermのAndroidシェルのゲスト側からこのパスは見えません（Debian側のみ）。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/&lt;mountId&gt;/mirror/</code></td>
+              <td style="padding: 0.75rem 1rem;">SAFミラー<br>(読み書き可)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">ユーザーがストレージ画面で選択したAndroidフォルダのミラー。<br><code>&lt;mountId&gt;</code> はストレージ画面で確認（例: <code>primary-Shared</code>）。<br>Android側フォルダ例: 内部ストレージ/Shared → <code>/mnt/shared/primary-Shared/mirror/</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>/mnt/shared/inbox/</code></td>
+              <td style="padding: 0.75rem 1rem;">インボックス<br>(書き込み主体)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">他アプリから「共有」で送られたファイルが着弾するディレクトリ。Debianセッションで読み書き可能。<br>アプリ私有のため、他のファイル管理アプリからは見えません。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>マウントIDはストレージ画面で確認</strong> — <code>primary-Shared</code> は一例です。実際のIDはアプリのストレージ設定画面に表示されます。</li>
+          <li><strong>aTermのAndroidシェルのcwdは不定</strong> — <code>adb shell</code> や Termux 等から <code>/mnt/shared/...</code> へアクセスしようとしても、ゲスト側にはバインドされていません。Debian内部（aTermのターミナル）からのみアクセス可能です。</li>
+          <li><strong>Debian起動時は <code>/home/user</code> から開始</strong> — <code>pwd</code> で確認してから作業してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sync" aria-labelledby="sync-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="sync-title">同期の仕組み</h2>
+          <p>同期は <strong>ユーザーが「Sync now」ボタンを押したときのみ</strong> 実行されます。自動的・継続的な双方向同期は行われません。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">方向</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">実行タイミング</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Android → Linux</strong><br>(SAF → mirror)</td>
+              <td style="padding: 0.75rem 1rem;">「Sync now」押下時</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">選択されたSAFツリー全体を走査し、<code>mirror/</code> へコピー。除外パターン・上限適用。<br>これが標準の同期方向です。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Linux → Android</strong><br>(mirror → SAF)</td>
+              <td style="padding: 0.75rem 1rem;">競合解決で<br>「Keep Linux」選択時のみ</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">通常の同期では発生しません。競合ファイルについてユーザーが「Keep Linux」を選んだ場合のみ、そのファイルをSAF側へ上書きコピーします。<br><strong>一般的な自動エクスポート機能ではありません。</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">同期なし</td>
+              <td style="padding: 0.75rem 1rem;">それ以外</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Debian側でファイルを編集しても、自動ではAndroid側へ反映されません。<br>「Sync now」でAndroid→Linux方向のみ取り込まれます。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>「Sync now」は手動操作</strong> — アプリのストレージ画面から実行します。バックグラウンド・定期実行はありません。</li>
+          <li><strong>SAFツリー全体を走査</strong> — 選択フォルダ配下の全ファイルを対象とします（除外パターン・上限適用後）。</li>
+          <li><strong>差分ベース</strong> — 前回同期以降の変更（mtime比較）のみ処理します。ジャーナル <code>sync.journal.jsonl</code> で履歴管理。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="excludes" aria-labelledby="excludes-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="excludes-title">除外パターン</h2>
+          <p>同期対象から除外されるパターンはハードコードされています（<code>SyncExcludes.kt</code>）。ユーザー側で変更できません。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">パターン</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">マッチ条件</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>node_modules/</code></td>
+              <td style="padding: 0.75rem 1rem;">ディレクトリ名完全一致</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意の階層の <code>node_modules/</code> ディレクトリ</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.git/</code></td>
+              <td style="padding: 0.75rem 1rem;">ディレクトリ名完全一致</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意の階層の <code>.git/</code> ディレクトリ</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>build/</code></td>
+              <td style="padding: 0.75rem 1rem;">ディレクトリ名完全一致</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意の階層の <code>build/</code> ディレクトリ</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>.venv/</code></td>
+              <td style="padding: 0.75rem 1rem;">ディレクトリ名完全一致</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">任意の階層の <code>.venv/</code> ディレクトリ</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;"><code>*.part</code></td>
+              <td style="padding: 0.75rem 1rem;">拡張子サフィックス一致</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);"><code>.part</code> で終わるファイル（ダウンロード中ファイル等）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>シンボリックリンクは追従しません</strong> — リンク先の中身は同期されません。リンク自体もコピーされません。</li>
+          <li><strong>隠しファイル・隠しディレクトリ</strong> — 上記以外（<code>.DS_Store</code> 等）は除外されません。必要ならSAF選択フォルダ側で整理してください。</li>
+          <li><strong>除外は「同期時」のみ適用</strong> — Debian側の <code>mirror/</code> 内で手動作成した除外対象ファイルは、次回同期で上書き・削除される可能性があります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="limits-title">ファイル数・サイズ上限</h2>
+          <p>1回の同期実行あたりの上限です（<code>SafSyncEngine.kt</code>）。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">項目</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">上限値</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">超過時の挙動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">最大ファイル数</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">1,000 ファイル/回</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">超過分はスキップ（次回以降の同期で継続処理）</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">最大ファイルサイズ</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">32 MiB / ファイル</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">超過ファイルはスキップ（次回以降も同サイズならスキップ継続）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>分割同期で対応</strong> — 上限超過分はその場でエラーにせずスキップし、次回「Sync now」で続きから処理されます。</li>
+          <li><strong>大量ファイルの初回同期</strong> — 数万ファイルある場合、複数回「Sync now」を実行して完了させてください。</li>
+          <li><strong>大容量ファイル</strong> — 32 MiB超のファイル（動画・巨大アーカイブ等）はSAF経由では同期できません。別手段（<code>inbox/</code> 経由や <code>adb push</code> 等）でDebian側へ直接配置してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="conflicts" aria-labelledby="conflicts-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="conflicts-title">競合検出と解決</h2>
+          <p>前回同期以降に <strong>両側（Android/SAF側 と Linux/mirror側）で変更があり、かつ mtime が異なる場合</strong> に競合とみなされます（<code>StorageMirrorManager.kt</code>）。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">選択肢</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">動作</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">ユースケース</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Android</strong><br>(Android側を優先)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">SAF側のバージョンを <code>mirror/</code> へ上書き。Linux側の変更は破棄。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Android側で正規の更新を行った場合</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Keep Linux</strong><br>(Linux側を優先)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Linux/<code>mirror/</code> 側のバージョンを維持し、<strong>SAF側へ上書きコピー</strong>（これが唯一の Linux→Android 方向コピー）。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">Debian側で編集・生成した成果物をAndroid側へ反映したい場合</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;"><strong>Duplicate</strong><br>(両方保持)</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">両方を保持。Linux側には <code>filename.conflict.<timestamp>.ext</code> 形式でリネーム保存。SAF側は元のまま。</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">どちらも失いたくない、後で手動マージしたい場合</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>「Keep Linux」のみが Linux→SAF コピーを実行</strong> — この選択肢以外では、Linux側の変更はAndroid側へ一切反映されません。</li>
+          <li><strong>競合はファイル単位</strong> — ディレクトリ単位ではなく、個別ファイルごとに判定・解決されます。</li>
+          <li><strong>自動解決なし</strong> — ユーザーが明示的に選択するまで、競合ファイルは同期されません（次回以降も再提示）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="journal" aria-labelledby="journal-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="journal-title">同期ジャーナル</h2>
+          <p>同期の履歴・監査証跡として <code>sync.journal.jsonl</code> が保持されます（<code>StorageMirrorManager.kt</code>）。</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>形式</strong> — JSON Lines（1行1レコードのJSON）</li>
+          <li><strong>保持行数</strong> — 最新 500 行</li>
+          <li><strong>用途</strong> — 監査証跡、再同期の基準、トラブルシューティング</li>
+          <li><strong>配置場所</strong> — アプリ私有ストレージ内（Debianからは見えません）。ストレージ画面で確認可能。</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code>{"timestamp":"2026-11-29T12:34:56.789Z","action":"sync","direction":"android_to_linux","files":42,"skipped":3,"conflicts":1}
+{"timestamp":"2026-11-29T12:35:10.123Z","action":"conflict_resolved","file":"doc/report.pdf","choice":"keep_linux","copied_to_saf":true}
+{"timestamp":"2026-11-29T12:36:00.000Z","action":"sync","direction":"android_to_linux","files":0,"skipped":0,"conflicts":0}</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="private" aria-labelledby="private-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="private-title">プライベートストレージと寿命</h2>
+          <p>アプリ私有ストレージ（<code>filesDir/</code> 配下）の扱いと、アンインストール時の挙動です。</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+          <thead>
+            <tr style="background: var(--bg-raised); border-bottom: 2px solid var(--line);">
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">領域</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">パス（概念）</th>
+              <th style="padding: 0.75rem 1rem; text-align: left; color: var(--accent);">寿命・備考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debian rootfs<br>(app-private, writable)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/debian/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">初回ダウンロード・展開時に作成。アップデートで置換可能。アンインストールで削除。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">Debianホーム<br>(読み書き層)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/home/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);"><code>/home/user</code> としてマウント。作業ファイル・設定・履歴等すべてここ。<strong>アンインストールで完全消失。</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">共有ツリー<br>(<code>/mnt/shared/</code> の実体)</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/shared/</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);"><code>inbox/</code>、<code>&lt;mountId&gt;/mirror/</code> の実体。アンインストールで削除。<br>※ SAF元フォルダ（Android側）は影響を受けません。</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--line-dark);">
+              <td style="padding: 0.75rem 1rem;">同期ジャーナル</td>
+              <td style="padding: 0.75rem 1rem; font-family: ui-monospace, monospace;">app_private/sync.journal.jsonl</td>
+              <td style="padding: 0.75rem 1rem; color: var(--paper-deep);">最新500行。アンインストールで消失。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="desktop-points">
+          <li><strong>⚠ アンインストール = 全私有データ消失</strong> — Debianホーム（<code>/home/user</code>）、<code>mirror/</code>、<code>inbox/</code>、ジャーナルすべて削除されます。</li>
+          <li><strong>SAF元フォルダは安全</strong> — ユーザーが選択したAndroid側フォルダ（内部ストレージ/Shared 等）はアプリとは独立しており、アンインストールの影響を受けません。</li>
+          <li><strong>重要データは必ずバックアップ</strong> — <code>/home/user</code> の重要ファイルは、定期的に <code>/mnt/shared/&lt;mountId&gt;/mirror/</code> へコピーするか、<code>inbox/</code> 経由で外部へ出すか、Git等で管理してください。</li>
+          <li><strong>アプリ更新ではデータ維持</strong> — 同一パッケージ名でのアップデート（署名同一）なら私有ストレージは維持されます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="inbox" aria-labelledby="inbox-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="inbox-title">インボックス（<code>/mnt/shared/inbox/</code>）</h2>
+          <p>他のAndroidアプリから「共有」メニューでファイルを送ると、ここに着弾します。</p>
+        </div>
+
+        <ul class="desktop-points">
+          <li><strong>着弾先</strong> — <code>/mnt/shared/inbox/</code> （Debianから読み書き可能）</li>
+          <li><strong>用途</strong> — 画像・PDF・テキスト・アーカイブ等、他アプリから受け取ったファイルをDebian側で処理する際に使用。</li>
+          <li><strong>自動整理なし</strong> — ファイル名は元のまま保存されます。必要に応じてDebian側で移動・リネームしてください。</li>
+          <li><strong>アプリ私有</strong> — 他のファイル管理アプリからは見えません。Debian内部（aTermターミナル）からのみアクセス可能。</li>
+          <li><strong>アンインストールで消失</strong> — 重要な受信ファイルは早めに <code>mirror/</code> や <code>/home/user</code> へ移動してください。</li>
+        </ul>
+
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls -la /mnt/shared/inbox/
+total 2048
+-rw-r--r-- 1 user user 1024000 Nov 29 12:30 photo.jpg
+-rw-r--r-- 1 user user  512000 Nov 29 12:31 document.pdf
+<span class="p">$</span> cp /mnt/shared/inbox/photo.jpg /home/user/work/
+<span class="p">$</span> cp /mnt/shared/inbox/document.pdf /mnt/shared/primary-Shared/mirror/Documents/</code></pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="examples" aria-labelledby="examples-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="examples-title">具体的なシェル例</h2>
+          <p>Debianターミナル内で実行するコマンド例です。<strong>実際のマウントIDはストレージ画面で確認してください</strong>（以下の <code>primary-Shared</code> は一例）。</p>
+        </div>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">現在地の確認とDebianホームでの作業</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> echo "hello from Debian" > example.txt
+<span class="p">$</span> cat example.txt
+hello from Debian
+<span class="p">$</span> ls -la example.txt
+-rw-r--r-- 1 user user 20 Nov 29 12:00 example.txt</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">SAFミラーへの書き込み（Android側へ反映させたい場合）</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> pwd
+/home/user
+<span class="p">$</span> # 実際のマウントIDを確認してから実行してください
+<span class="p">$</span> ls /mnt/shared/
+inbox/  primary-Shared/  # 例: primary-Shared がマウントID
+<span class="p">$</span> cp example.txt /mnt/shared/primary-Shared/mirror/example.txt
+<span class="p">$</span> cat /mnt/shared/primary-Shared/mirror/example.txt
+hello from Debian</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">インボックスからのファイル取り込み</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> ls /mnt/shared/inbox/
+photo.jpg  data.csv
+<span class="p">$</span> cp /mnt/shared/inbox/data.csv /home/user/work/
+<span class="p">$</span> head -5 /home/user/work/data.csv</code></pre>
+
+        <h3 style="color: var(--accent); margin: 2rem 0 1rem;">同期後の確認</h3>
+        <pre style="background: var(--bg-raised); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; color: var(--paper-deep);"><code><span class="p">$</span> # アプリのストレージ画面で "Sync now" を実行後
+<span class="p">$</span> ls -la /mnt/shared/primary-Shared/mirror/
+total 12
+-rw-r--r-- 1 user user  20 Nov 29 12:00 example.txt
+-rw-r--r-- 1 user user 1024 Nov 29 12:05 synced-from-android.pdf</code></pre>
+
+        <ul class="desktop-points">
+          <li><strong>必ず <code>pwd</code> から始める</strong> — aTermのAndroidシェルのcwdは保証されません。Debianターミナル内で <code>pwd</code> してから相対パスを使ってください。</li>
+          <li><strong>マウントIDは可変</strong> — <code>primary-Shared</code>、<code>secondary-Downloads</code> 等、ユーザーごとに異なります。<code>ls /mnt/shared/</code> で確認してください。</li>
+          <li><strong>Tab補完が効く</strong> — <code>/mnt/shared/</code> 以降でTabキーを押すと候補が出ます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="faq-title">FAQ</h2>
+        </div>
+
+        <dl style="max-width: 48rem; margin: 1.5rem auto;">
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. <code>/mnt/shared/</code> がaTermのAndroidシェル（Termuxやadb shell等）から見えません。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. <code>/mnt/shared/</code> はDebian（PRoot環境）内部にのみバインドマウントされています。aTermのAndroidシェル（Termux、<code>adb shell</code>等）からはアクセスできません。Debianターミナル（aTermアプリ内）からのみ操作可能です。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. Debian側で編集したファイルが自動でAndroid側に同期されません。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 仕様です。同期は「Sync now」ボタン押下時の <strong>Android→Linux方向のみ</strong> です。Linux→Androidは競合解決で「Keep Linux」を選んだ場合のみ、そのファイルについて発生します。成果物をAndroid側へ出したい場合は、手動で <code>/mnt/shared/&lt;mountId&gt;/mirror/</code> へコピーするか、競合を意図的に作って「Keep Linux」で解決してください。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. アンインストール後に再インストールしたらデータは戻りますか？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 戻りません。アプリ私有ストレージ（Debianホーム、mirror、inbox、ジャーナル）はアンインストール時に完全削除されます。重要データは事前にSAFミラー経由でAndroid側フォルダへコピーするか、Gitリポジトリ等で外部管理してください。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 1000ファイル・32MiBの上限を超える同期をしたいです。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 「Sync now」を複数回実行してください。上限超過分はスキップされ、次回以降に継続処理されます。大容量ファイル（>32MiB）はSAF経由では同期できません。<code>inbox/</code> 経由や <code>adb push</code> 等でDebian側へ直接配置してください。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. <code>node_modules/</code> や <code>.git/</code> を同期対象にしたいです。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. 除外パターンはハードコードされており変更できません。これらをDebian側で使いたい場合は、SAFミラー経由ではなく、Debian内で <code>git clone</code> や <code>npm install</code> を直接実行してください。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. シンボリックリンクを含むフォルダを同期したいです。</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. シンボリックリンクは追従されず、同期対象外です。リンク先の実体を同期したい場合は、実体側のパスを別途SAF選択してください。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. 複数のAndroidフォルダを同時にミラーできますか？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. はい。ストレージ画面で複数のフォルダを選択できます。それぞれ別の <code>&lt;mountId&gt;/</code> ディレクトリ（例: <code>primary-Shared/</code>, <code>secondary-Downloads/</code>）として <code>/mnt/shared/</code> 配下にマウントされます。</dd>
+          </div>
+          <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-dark);">
+            <dt style="font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;">Q. ジャーナル（<code>sync.journal.jsonl</code>）を外部へ出力できますか？</dt>
+            <dd style="color: var(--paper-deep); line-height: 1.85;">A. アプリ私有ストレージ内にあるため、直接は取り出せません。ストレージ画面のジャーナル表示機能で確認するか、必要な内容を手動で <code>inbox/</code> や <code>mirror/</code> 経由で出力してください。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <p>© 2026 Yuki Orita · MIT License</p>
+      <a href="https://github.com/oriyu90/mterm/blob/main/LICENSE">ライセンスを見る</a>
+    </div>
+  </footer>
+</body>
+</html>

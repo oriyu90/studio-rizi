@@ -47,11 +47,11 @@
       "alternateName": ["エーターム", "aTerm Android Linux Workstation Terminal"],
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Android 10 or later",
-      "softwareVersion": "1.3.0",
+      "softwareVersion": "1.4.0",
       "inLanguage": "ja",
       "description": "Android端末上でDebian 13.7 trixie（arm64）をPRootで動かし、本物のPTYターミナルとClaude Codeによる開発を可能にするオープンソースのLinuxワークステーション・ターミナルアプリ。root不要。",
       "url": "https://studio-rizi.pages.dev/projects/mterm/",
-      "downloadUrl": "https://github.com/oriyu90/mterm/releases/tag/v1.3.0",
+      "downloadUrl": "https://github.com/oriyu90/mterm/releases/tag/v1.4.0",
       "codeRepository": "https://github.com/oriyu90/mterm",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": "https://studio-rizi.pages.dev/#person" },
@@ -86,9 +86,10 @@
         <a href="#editions">エディション</a>
         <a href="#safety">安全性</a>
         <a href="#languages">対応言語</a>
+        <a href="storage/">ストレージガイド</a>
         <a class="nav-download" href="#get-started">入手する</a>
       </nav>
-      <span class="header-release">v1.3.0</span>
+      <span class="header-release">v1.4.0</span>
     </div>
     <nav class="language-switcher-bar" aria-label="言語切り替え">
       <a hreflang="ja" lang="ja" href="/projects/mterm/" aria-current="page">日本語</a>
@@ -103,16 +104,16 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div>
-            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Open source · v1.3.0</p>
+            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Open source · v1.4.0</p>
             <h1 id="hero-title">ポケットの中に、<br>Debianワークステーションを。</h1>
             <p class="hero-lead">aTerm（エーターム）は、Android端末上でDebian Linuxをそのまま動かせるオープンソースのターミナルアプリです。root取得は不要で、PRootによるユーザー空間chrootと本物のPTYターミナル、Claude CodeによるAI開発を1つのアプリにまとめました。</p>
           </div>
           <div class="hero-actions" role="group" aria-label="入手方法">
             <a class="button" href="https://github.com/oriyu90/mterm">GitHubでソースを見る</a>
-            <a class="button button-secondary" href="https://github.com/oriyu90/mterm/releases/tag/v1.3.0">APKをインストール</a>
+            <a class="button button-secondary" href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">APKをインストール</a>
           </div>
         </div>
-        <aside class="hero-aside" aria-label="aTerm v1.3.0">
+        <aside class="hero-aside" aria-label="aTerm v1.4.0">
           <div class="terminal-mock" role="img" aria-label="aTermのターミナル画面イメージ">
             <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <pre><span class="p">$</span> aTerm --debian trixie
@@ -121,7 +122,7 @@ Debian GNU/Linux 13.7 (trixie)
 root@localhost:~# claude
 Welcome to Claude Code_</pre>
           </div>
-          <p class="aside-note">v1.3.0では3エディション（完全版・モダン実験版・リモート対応版）の署名済みAPKをGitHub Releasesで配布しています。</p>
+          <p class="aside-note">v1.4.0では3エディション（完全版・モダン実験版・リモート対応版）の署名済みAPKをGitHub Releasesで配布しています。</p>
           <ul class="aside-facts" aria-label="概要">
             <li><span>対応OS</span>Android 10 以降</li>
             <li><span>Linux</span>Debian 13.7 trixie arm64</li>
@@ -141,6 +142,7 @@ Welcome to Claude Code_</pre>
           <li><a href="#languages">対応言語</a></li>
           <li><a href="#get-started">入手する</a></li>
           <li><a href="#community">問い合わせ</a></li>
+          <li><a href="storage/">ストレージガイド</a></li>
         </ol>
       </div>
     </nav>
@@ -183,6 +185,24 @@ Welcome to Claude Code_</pre>
             <dd>ソースコードはGitHubでMITライセンスとして公開しています。ビルド手順もREADMEに記載し、誰でも同じAPKを再現できます。</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="section" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="whats-new-title">v1.4.0 の新機能</h2>
+          <p>2026-12-01 リリース。操作性・入力・バックグラウンド動作を大幅に改善しました。</p>
+        </div>
+        <ul class="desktop-points">
+          <li><strong>常時表示ドラッグ可能スクロールバー</strong> — ターミナル右端にスクロールバーを常時表示。タップで任意位置へジャンプ、新規出力時は自動で最下部へ追従します。</li>
+          <li><strong>日本語IME通常入力対応</strong> — 変換・確定・全角/半角切替を含む標準的な日本語入力がターミナルで正常に動作するようになりました。</li>
+          <li><strong>キーボードボタンへの統合</strong> — 「ターミナルをタップしてキーボード表示」ヒントを廃止し、ヘッダーのキーボードボタンで明示的に表示・非表示を切替。最終行が常に見えるようになりました。</li>
+          <li><strong>ストレージガイド（4言語対応）</strong> — アプリ内からアクセス可能なストレージ構成ガイドを日本語・英語・簡体字中国語・ポルトガル語で用意しました。</li>
+          <li><strong>スマホ専用プルダウンセッションシャッター</strong> — 画面上部から下に引くシャッターUIを追加（スマホのみ、タブレットは従来UI維持）。閉: セッション切替＋新規作成 / 開: 選択中セッションを閉じる・Androidシェル・Debian起動・全停止等。</li>
+          <li><strong>バックグラウンド実行（PARTIAL_WAKE_LOCK）</strong> — セッション存在中は PARTIAL_WAKE_LOCK を保持し、他アプリ使用中も実行継続。全停止または終了で解放。force-stop / OEM電池制御 / Doze モード下では保証されません。</li>
+        </ul>
+        <p class="install-reference"><a href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">GitHub Releases で詳細を見る</a></p>
       </div>
     </section>
 
@@ -262,16 +282,25 @@ Welcome to Claude Code_</pre>
       <div class="page-width">
         <div class="section-heading">
           <h2 id="get-started-title">5分で、端末がLinuxになる。</h2>
-          <p>aTerm v1.3.0はGitHub Releasesから署名済みAPKを入手できます。ストアを経由しないサイドロード配布のため、次の手順で導入します。</p>
+          <p>aTerm v1.4.0はGitHub Releasesから署名済みAPKを入手できます。ストアを経由しないサイドロード配布のため、次の手順で導入します。</p>
         </div>
         <article class="install-platform">
           <h3>サイドロード導入手順</h3>
           <ol class="step-list">
-            <li><span class="step-number">1</span><span><a href="https://github.com/oriyu90/mterm/releases/tag/v1.3.0">GitHub Releases</a>から用途に合うエディションのAPKをダウンロードし、公開SHA-256と照合します。</span></li>
+            <li><span class="step-number">1</span><span><a href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">GitHub Releases</a>から用途に合うエディションのAPKをダウンロードし、公開SHA-256と照合します。</span></li>
             <li><span class="step-number">2</span><span>Androidの「提供元不明のアプリのインストール」を許可し、APKをタップしてインストールします。</span></li>
             <li><span class="step-number">3</span><span>アプリを開き、Debian rootfsをダウンロード・展開して初回のDebian環境を起動します。</span></li>
             <li><span class="step-number">4</span><span>ターミナルで <code>apt update &amp;&amp; apt upgrade</code> を実行し、Claude Codeを使う場合は <code>claude</code> と入力して開始します。</span></li>
           </ol>
+          <details class="sha256-details">
+            <summary>SHA-256 ハッシュ (v1.4.0)</summary>
+            <ul class="sha256-list">
+              <li><strong>full:</strong> <code>1248735ff2f79d7b6976c8826e8f816c24ab0e0ee76431d42e177dd58f64a668</code></li>
+              <li><strong>modern:</strong> <code>89a7f4095a6ad49702c80479740c7cc8e28e6c24936ed4017d75562f04ddafd0</code></li>
+              <li><strong>remote:</strong> <code>1008ec8299ad15e6ea77ae4dbe9a0d1f5a6c0074f53a16529ea74e9c4c98da26</code></li>
+            </ul>
+            <p class="sha256-note">すべて同一の署名証明書で署名済み（v1.3.0と同一）。</p>
+          </details>
           <p class="install-reference"><a href="https://github.com/oriyu90/mterm#readme">READMEでビルド・署名の詳細を見る</a></p>
         </article>
         <p class="release-warning">対応OSはAndroid 10以降、CPUはarm64です。root化は不要ですが、提供元不明アプリの許可が必要なサイドロード配布です。</p>

@@ -47,11 +47,11 @@
       "alternateName": ["aTerm Android Linux Workstation Terminal"],
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Android 10 or later",
-      "softwareVersion": "1.3.0",
+      "softwareVersion": "1.4.0",
       "inLanguage": "pt",
       "description": "Um terminal-estação de trabalho Linux de código aberto para Android que executa o Debian 13.7 trixie (arm64) via PRoot, com terminal PTY real e Claude Code para desenvolvimento no próprio aparelho, sem root.",
       "url": "https://studio-rizi.pages.dev/projects/mterm/pt/",
-      "downloadUrl": "https://github.com/oriyu90/mterm/releases/tag/v1.3.0",
+      "downloadUrl": "https://github.com/oriyu90/mterm/releases/tag/v1.4.0",
       "codeRepository": "https://github.com/oriyu90/mterm",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": "https://studio-rizi.pages.dev/#person" },
@@ -86,9 +86,10 @@
         <a href="#editions">Edições</a>
         <a href="#safety">Segurança</a>
         <a href="#languages">Idiomas</a>
+        <a href="storage/">Guia de Armazenamento</a>
         <a class="nav-download" href="#get-started">Obter</a>
       </nav>
-      <span class="header-release">v1.3.0</span>
+      <span class="header-release">v1.4.0</span>
     </div>
     <nav class="language-switcher-bar" aria-label="Idioma">
       <a hreflang="ja" lang="ja" href="/projects/mterm/">日本語</a>
@@ -103,16 +104,16 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div>
-            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Código aberto · v1.3.0</p>
+            <p class="release-line">Android · Debian 13.7 trixie arm64 · PRoot + PTY · Código aberto · v1.4.0</p>
             <h1 id="hero-title">Uma estação Debian,<br>no seu bolso.</h1>
             <p class="hero-lead">aTerm é um app de terminal de código aberto que executa o Debian Linux de verdade no seu Android. Sem root: chroot em espaço de utilizador via PRoot, terminal PTY genuíno e desenvolvimento com IA via Claude Code, tudo num só app.</p>
           </div>
           <div class="hero-actions" role="group" aria-label="Como obter">
             <a class="button" href="https://github.com/oriyu90/mterm">Ver o código no GitHub</a>
-            <a class="button button-secondary" href="https://github.com/oriyu90/mterm/releases/tag/v1.3.0">Instalar o APK</a>
+            <a class="button button-secondary" href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">Instalar o APK</a>
           </div>
         </div>
-        <aside class="hero-aside" aria-label="aTerm v1.3.0">
+        <aside class="hero-aside" aria-label="aTerm v1.4.0">
           <div class="terminal-mock" role="img" aria-label="Ilustração de uma sessão de terminal do aTerm">
             <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <pre><span class="p">$</span> aTerm --debian trixie
@@ -121,7 +122,7 @@ Debian GNU/Linux 13.7 (trixie)
 root@localhost:~# claude
 Welcome to Claude Code_</pre>
           </div>
-          <p class="aside-note">A v1.3.0 distribui APKs assinados das três edições (Completa, Moderna experimental e Compatível remota) no GitHub Releases.</p>
+          <p class="aside-note">A v1.4.0 distribui APKs assinados das três edições (Completa, Moderna experimental e Compatível remota) no GitHub Releases.</p>
           <ul class="aside-facts" aria-label="Resumo">
             <li><span>SO</span>Android 10 ou superior</li>
             <li><span>Linux</span>Debian 13.7 trixie arm64</li>
@@ -141,6 +142,7 @@ Welcome to Claude Code_</pre>
           <li><a href="#languages">Idiomas</a></li>
           <li><a href="#get-started">Obter</a></li>
           <li><a href="#community">Contacto</a></li>
+          <li><a href="storage/">Guia de Armazenamento</a></li>
         </ol>
       </div>
     </nav>
@@ -183,6 +185,24 @@ Welcome to Claude Code_</pre>
             <dd>O código está publicado no GitHub sob licença MIT, com instruções de compilação no README para qualquer pessoa reproduzir o mesmo APK.</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="section" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="whats-new-title">Novidades da v1.4.0</h2>
+          <p>Lançada em 2026-12-01. Grandes melhorias na interação, entrada e execução em segundo plano.</p>
+        </div>
+        <ul class="desktop-points">
+          <li><strong>Barra de rolagem sempre visível e arrastável</strong> — Barra de rolagem permanentemente exibida na borda direita do terminal. Toque para pular para qualquer posição; nova saída segue automaticamente para o final.</li>
+          <li><strong>Entrada normal de IME japonês</strong> — Composição, conversão, confirmação e alternância entre largura total/meia agora funcionam corretamente no terminal.</li>
+          <li><strong>Botão de teclado substitui dica de toque</strong> — A dica "toque no terminal para mostrar o teclado" foi removida; um botão de teclado no cabeçalho agora alterna o teclado explicitamente. A última linha permanece visível.</li>
+          <li><strong>Guia de armazenamento em 4 idiomas</strong> — Guia de armazenamento acessível no app disponível em japonês, inglês, chinês simplificado e português.</li>
+          <li><strong>Obturador de sessão pull-down só para celular</strong> — Obturador pull-down no topo para gerenciamento de sessão (apenas celular; layout de tablet inalterado). Fechado: troca de sessão + novo; Aberto: fechar selecionado / shell Android / Debian / parar tudo.</li>
+          <li><strong>Execução em segundo plano (PARTIAL_WAKE_LOCK)</strong> — Mantém PARTIAL_WAKE_LOCK enquanto houver sessões, continuando a execução em segundo plano. Liberado ao parar tudo ou sair. Não garantido sob force-stop, otimizações de bateria OEM ou modo Doze.</li>
+        </ul>
+        <p class="install-reference"><a href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">Ver detalhes no GitHub Releases</a></p>
       </div>
     </section>
 
@@ -262,16 +282,25 @@ Welcome to Claude Code_</pre>
       <div class="page-width">
         <div class="section-heading">
           <h2 id="get-started-title">Linux no seu aparelho em cinco minutos.</h2>
-          <p>O aTerm v1.3.0 está disponível como APKs assinados no GitHub Releases. É distribuído por sideload, fora das lojas — siga estes passos.</p>
+          <p>O aTerm v1.4.0 está disponível como APKs assinados no GitHub Releases. É distribuído por sideload, fora das lojas — siga estes passos.</p>
         </div>
         <article class="install-platform">
           <h3>Passos do sideload</h3>
           <ol class="step-list">
-            <li><span class="step-number">1</span><span>Descarregue o APK da edição adequada no <a href="https://github.com/oriyu90/mterm/releases/tag/v1.3.0">GitHub Releases</a> e confira com o SHA-256 publicado.</span></li>
+            <li><span class="step-number">1</span><span>Descarregue o APK da edição adequada no <a href="https://github.com/oriyu90/mterm/releases/tag/v1.4.0">GitHub Releases</a> e confira com o SHA-256 publicado.</span></li>
             <li><span class="step-number">2</span><span>Permita “instalar apps desconhecidos” no Android e toque no APK para instalar.</span></li>
             <li><span class="step-number">3</span><span>Abra o app, descarregue e extraia o rootfs Debian e arranque o seu primeiro ambiente Debian.</span></li>
             <li><span class="step-number">4</span><span>Corra <code>apt update &amp;&amp; apt upgrade</code> no terminal; para o Claude Code, escreva <code>claude</code> para começar.</span></li>
           </ol>
+          <details class="sha256-details">
+            <summary>Hashes SHA-256 (v1.4.0)</summary>
+            <ul class="sha256-list">
+              <li><strong>full:</strong> <code>1248735ff2f79d7b6976c8826e8f816c24ab0e0ee76431d42e177dd58f64a668</code></li>
+              <li><strong>modern:</strong> <code>89a7f4095a6ad49702c80479740c7cc8e28e6c24936ed4017d75562f04ddafd0</code></li>
+              <li><strong>remote:</strong> <code>1008ec8299ad15e6ea77ae4dbe9a0d1f5a6c0074f53a16529ea74e9c4c98da26</code></li>
+            </ul>
+            <p class="sha256-note">Todos assinados com o mesmo certificado da v1.3.0.</p>
+          </details>
           <p class="install-reference"><a href="https://github.com/oriyu90/mterm#readme">Detalhes de compilação e assinatura no README</a></p>
         </article>
         <p class="release-warning">Requer Android 10 ou superior em arm64. Sem necessidade de root, mas o sideload exige permitir apps desconhecidos.</p>
