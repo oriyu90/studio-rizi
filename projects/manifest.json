@@ -3,6 +3,13 @@
   "host": "https://studio-rizi.pages.dev",
   "projects": [
     {
+      "slug": "omlx-vglim",
+      "name": "oMLX VGLIM",
+      "repository": "https://github.com/oriyu90/omlx-vglim",
+      "url": "https://studio-rizi.pages.dev/projects/omlx-vglim/",
+      "hosted": true
+    },
+    {
       "slug": "awasero-music",
       "name": "Awasero-music",
       "repository": "https://github.com/oriyu90/awasero-music",
