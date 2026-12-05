@@ -104,6 +104,7 @@ const pageDefinitions = [
   { name: 'profile', file: 'profile.html', urlPath: '/profile' }
 ];
 const localizedPages = [];
+const duplicatedIds = new Map();
 
 for (const page of pageDefinitions) {
   for (const locale of localeDefinitions) {
@@ -116,6 +117,19 @@ for (const page of pageDefinitions) {
     }
     const html = await readFile(file, 'utf8');
     localizedPages.push({ page, locale, canonical, file, html });
+    // Generated regions and element ids must be unique: a duplicated block goes stale after
+    // regeneration because replaceGeneratedRegion only rewrites the first occurrence.
+    for (const marker of ['news-directory', 'project-directory']) {
+      const count = html.split(`<!-- ${marker}:start -->`).length - 1;
+      if (count > 1) failures.push(`${page.name}/${locale.locale}: ${marker} region is duplicated (${count} times)`);
+    }
+    for (const match of html.matchAll(/\bid="([^"]+)"/g)) {
+      const id = match[1];
+      if (!duplicatedIds.has(id)) duplicatedIds.set(id, new Map());
+      const perFile = duplicatedIds.get(id);
+      const label = `${page.name}/${locale.locale}`;
+      perFile.set(label, (perFile.get(label) || 0) + 1);
+    }
     if (!html.includes(`<html lang="${locale.htmlLang}"`)) failures.push(`${page.name}/${locale.locale}: html lang is incorrect`);
     if (!html.includes(`<link rel="canonical" href="${canonical}">`)) failures.push(`${page.name}/${locale.locale}: self canonical is incorrect`);
     if (!/<title>[^<]{10,}<\/title>/.test(html)) failures.push(`${page.name}/${locale.locale}: descriptive title is missing`);
@@ -170,6 +184,11 @@ if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) failures.pu
 
 const notFound = await readFile(path.join(publicRoot, '404.html'), 'utf8');
 if (!notFound.includes('name="robots" content="noindex,follow"')) failures.push('404.html must be noindex,follow');
+
+for (const [id, perFile] of duplicatedIds) {
+  const duplicated = [...perFile.entries()].filter(([, count]) => count > 1).map(([label]) => label);
+  if (duplicated.length) failures.push(`duplicate element id "${id}" in: ${duplicated.join(', ')}`);
+}
 
 const indexNowKey = '3f7b54ab9d4f4a1eb8d097f24be0cf62';
 const indexNowKeyContents = (await readFile(path.join(publicRoot, `${indexNowKey}.txt`), 'utf8')).trim();

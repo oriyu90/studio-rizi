@@ -52,6 +52,8 @@ function fixture() {
     querySelector() { return this.label; }
     querySelectorAll() { return this.children; }
     append(child) { this.children.push(child); }
+    appendChildren(nodes) { nodes.forEach(node=>this.children.push(node)); }
+    replaceChildren(...nodes) { this.children.length = 0; this.appendChildren(nodes); }
     getBoundingClientRect() { return {top:0}; }
     focus() {}
     blur() {}

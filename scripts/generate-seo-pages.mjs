@@ -115,7 +115,8 @@ const translations = {
       ['つくったもの、<br><em>育てているもの。</em>', 'Things I made.<br><em>Things I keep growing.</em>'],
       ['音楽、学習、AI、ファイル管理。日常の小さな不便を見つけ、使える形までつくります。プロジェクトを選ぶと詳細が開きます。', 'Music, learning, AI, and file management. I find small everyday frictions and turn them into products you can actually use.'],
       ['プロジェクトを検索', 'Search projects'], ['お知らせ', 'News'], ['すべてのお知らせを見る', 'View all news'],
-      ['次の「便利」と「面白い」を、', 'Keep building the next'], ['つくり続ける。', 'useful and interesting thing.']
+      ['次の「便利」と「面白い」を、', 'Keep building the next'], ['つくり続ける。', 'useful and interesting thing.'],
+      ['本文へスキップ', 'Skip to content']
     ],
     zh: [
       ['世界をもっと、', '让世界更加'], ['便利に', '便利'], ['面白く', '更加有趣'],
@@ -124,7 +125,8 @@ const translations = {
       ['つくったもの、<br><em>育てているもの。</em>', '已经完成的，<br><em>持续成长的。</em>'],
       ['音楽、学習、AI、ファイル管理。日常の小さな不便を見つけ、使える形までつくります。プロジェクトを選ぶと詳細が開きます。', '音乐、学习、AI 与文件管理。我从日常的小麻烦出发，把想法做成真正可用的产品。'],
       ['プロジェクトを検索', '搜索项目'], ['お知らせ', '最新动态'], ['すべてのお知らせを見る', '查看全部动态'],
-      ['次の「便利」と「面白い」を、', '继续创造下一个'], ['つくり続ける。', '便利与有趣。']
+      ['次の「便利」と「面白い」を、', '继续创造下一个'], ['つくり続ける。', '便利与有趣。'],
+      ['本文へスキップ', '跳到正文']
     ],
     pt: [
       ['世界をもっと、', 'Um mundo mais'], ['便利に', 'prático'], ['面白く', 'interessante'],
@@ -133,18 +135,19 @@ const translations = {
       ['つくったもの、<br><em>育てているもの。</em>', 'O que criei.<br><em>O que continuo melhorando.</em>'],
       ['音楽、学習、AI、ファイル管理。日常の小さな不便を見つけ、使える形までつくります。プロジェクトを選ぶと詳細が開きます。', 'Música, aprendizado, IA e arquivos. Encontro pequenos atritos do cotidiano e os transformo em produtos úteis.'],
       ['プロジェクトを検索', 'Buscar projetos'], ['お知らせ', 'Notícias'], ['すべてのお知らせを見る', 'Ver todas as notícias'],
-      ['次の「便利」と「面白い」を、', 'Continuar criando o próximo'], ['つくり続ける。', 'prático e interessante.']
+      ['次の「便利」と「面白い」を、', 'Continuar criando o próximo'], ['つくり続ける。', 'prático e interessante.'],
+      ['本文へスキップ', 'Pular para o conteúdo']
     ]
   },
   profile: {
-    en: [['好奇心を、<br><em>動くものに。</em>', 'Turn curiosity<br><em>into something real.</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', 'I turn everyday friction and “what if this were more fun?” into working apps.'], ['広島県', 'Hiroshima, Japan'], ['焼きそば', 'Yakisoba'], ['ソフトウェアで<em>「できる」を増やす</em>', 'Expand what people can do<br><em>with software.</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', 'I build and polish products every day that dramatically improve quality of life.'], ['小さく始めて、<br>使えるところまで。', 'Start small.<br>Build until it is useful.'], ['みつける', 'Notice'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', 'Find everyday friction and interesting ideas that have not yet taken shape.'], ['つくる', 'Build'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', 'Make the smallest working version, use it, and shape what truly matters.'], ['磨く', 'Polish'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', 'Use it in real life, learn from feedback, and keep refining it.']],
-    zh: [['好奇心を、<br><em>動くものに。</em>', '把好奇心，<br><em>变成可以使用的东西。</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', '我把日常中的不便与“这样会不会更有趣”做成真正可用的应用。'], ['広島県', '日本广岛县'], ['焼きそば', '日式炒面'], ['ソフトウェアで<em>「できる」を増やす</em>', '用软件拓展<br><em>“能做到的事”。</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', '每天打造并打磨让生活质量大幅提升的产品。'], ['小さく始めて、<br>使えるところまで。', '从小处开始，<br>做到真正可用。'], ['みつける', '发现'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', '发现日常的不便，以及还没有成形的有趣想法。'], ['つくる', '制作'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', '先做出能运行的版本，在实际使用中找到真正重要的部分。'], ['磨く', '打磨'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', '投入实际使用，并根据反馈持续打磨。']],
-    pt: [['好奇心を、<br><em>動くものに。</em>', 'Transformar curiosidade<br><em>em algo que funciona.</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', 'Transformo incômodos do dia a dia e ideias interessantes em aplicativos reais.'], ['広島県', 'Hiroshima, Japão'], ['焼きそば', 'Yakisoba'], ['ソフトウェアで<em>「できる」を増やす</em>', 'Ampliar o que é possível<br><em>com software.</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', 'Crio e aprimoro, todos os dias, produtos que elevam muito a qualidade de vida.'], ['小さく始めて、<br>使えるところまで。', 'Começar pequeno.<br>Construir até ser útil.'], ['みつける', 'Perceber'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', 'Encontrar atritos do cotidiano e ideias interessantes que ainda não ganharam forma.'], ['つくる', 'Criar'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', 'Fazer uma versão funcional, usar e lapidar o que realmente importa.'], ['磨く', 'Aprimorar'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', 'Usar no dia a dia, ouvir o feedback e continuar refinando.']]
+    en: [['好奇心を、<br><em>動くものに。</em>', 'Turn curiosity<br><em>into something real.</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', 'I turn everyday friction and “what if this were more fun?” into working apps.'], ['広島県', 'Hiroshima, Japan'], ['焼きそば', 'Yakisoba'], ['ソフトウェアで<em>「できる」を増やす</em>', 'Expand what people can do<br><em>with software.</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', 'I build and polish products every day that dramatically improve quality of life.'], ['小さく始めて、<br>使えるところまで。', 'Start small.<br>Build until it is useful.'], ['みつける', 'Notice'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', 'Find everyday friction and interesting ideas that have not yet taken shape.'], ['つくる', 'Build'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', 'Make the smallest working version, use it, and shape what truly matters.'], ['磨く', 'Polish'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', 'Use it in real life, learn from feedback, and keep refining it.'], ['本文へスキップ', 'Skip to content']],
+    zh: [['好奇心を、<br><em>動くものに。</em>', '把好奇心，<br><em>变成可以使用的东西。</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', '我把日常中的不便与“这样会不会更有趣”做成真正可用的应用。'], ['広島県', '日本广岛县'], ['焼きそば', '日式炒面'], ['ソフトウェアで<em>「できる」を増やす</em>', '用软件拓展<br><em>“能做到的事”。</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', '每天打造并打磨让生活质量大幅提升的产品。'], ['小さく始めて、<br>使えるところまで。', '从小处开始，<br>做到真正可用。'], ['みつける', '发现'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', '发现日常的不便，以及还没有成形的有趣想法。'], ['つくる', '制作'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', '先做出能运行的版本，在实际使用中找到真正重要的部分。'], ['磨く', '打磨'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', '投入实际使用，并根据反馈持续打磨。'], ['本文へスキップ', '跳到正文']],
+    pt: [['好奇心を、<br><em>動くものに。</em>', 'Transformar curiosidade<br><em>em algo que funciona.</em>'], ['日常で感じた不便や「こうだったら面白い」を、アプリとして形にしています。', 'Transformo incômodos do dia a dia e ideias interessantes em aplicativos reais.'], ['広島県', 'Hiroshima, Japão'], ['焼きそば', 'Yakisoba'], ['ソフトウェアで<em>「できる」を増やす</em>', 'Ampliar o que é possível<br><em>com software.</em>'], ['QOL爆上げプロダクトを、日々作って磨いています', 'Crio e aprimoro, todos os dias, produtos que elevam muito a qualidade de vida.'], ['小さく始めて、<br>使えるところまで。', 'Começar pequeno.<br>Construir até ser útil.'], ['みつける', 'Perceber'], ['毎日の中の面倒や、まだ形になっていない面白さを見つけます。', 'Encontrar atritos do cotidiano e ideias interessantes que ainda não ganharam forma.'], ['つくる', 'Criar'], ['まず動くものを作り、実際に使いながら必要な形へ整えます。', 'Fazer uma versão funcional, usar e lapidar o que realmente importa.'], ['磨く', 'Aprimorar'], ['実際に使い、フィードバックを取り入れながら磨き続けます。', 'Usar no dia a dia, ouvir o feedback e continuar refinando.'], ['本文へスキップ', 'Pular para o conteúdo']]
   },
   news: {
-    en: [['新しい動きは<br><em>ここから</em>', 'What is new<br><em>starts here</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', 'Releases, product updates, and announcements from across my work.'], ['すべてのお知らせ', 'All updates'], ['該当するお知らせはありません。', 'No updates in this category.'], ['最新の活動は、<br>Xでも発信しています。', 'Follow the latest work<br>on X as well.']],
-    zh: [['新しい動きは<br><em>ここから</em>', '新的动向<br><em>从这里开始</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', '集中查看应用发布、产品更新与网站公告。'], ['すべてのお知らせ', '全部动态'], ['該当するお知らせはありません。', '此分类暂无动态。'], ['最新の活動は、<br>Xでも発信しています。', '也可以在 X 上<br>关注最新进展。']],
-    pt: [['新しい動きは<br><em>ここから</em>', 'As novidades<br><em>começam aqui</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', 'Lançamentos, atualizações de produtos e anúncios.'], ['すべてのお知らせ', 'Todas as notícias'], ['該当するお知らせはありません。', 'Nenhuma notícia nesta categoria.'], ['最新の活動は、<br>Xでも発信しています。', 'Acompanhe as novidades<br>também no X.']]
+    en: [['新しい動きは<br><em>ここから</em>', 'What is new<br><em>starts here</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', 'Releases, product updates, and announcements from across my work.'], ['すべてのお知らせ', 'All updates'], ['該当するお知らせはありません。', 'No updates in this category.'], ['最新の活動は、<br>Xでも発信しています。', 'Follow the latest work<br>on X as well.'], ['本文へスキップ', 'Skip to content']],
+    zh: [['新しい動きは<br><em>ここから</em>', '新的动向<br><em>从这里开始</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', '集中查看应用发布、产品更新与网站公告。'], ['すべてのお知らせ', '全部动态'], ['該当するお知らせはありません。', '此分类暂无动态。'], ['最新の活動は、<br>Xでも発信しています。', '也可以在 X 上<br>关注最新进展。'], ['本文へスキップ', '跳到正文']],
+    pt: [['新しい動きは<br><em>ここから</em>', 'As novidades<br><em>começam aqui</em>'], ['アプリの公開、アップデート、サイトからのお知らせをまとめています。', 'Lançamentos, atualizações de produtos e anúncios.'], ['すべてのお知らせ', 'Todas as notícias'], ['該当するお知らせはありません。', 'Nenhuma notícia nesta categoria.'], ['最新の活動は、<br>Xでも発信しています。', 'Acompanhe as novidades<br>também no X.'], ['本文へスキップ', 'Pular para o conteúdo']]
   }
 };
 

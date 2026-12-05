@@ -146,7 +146,7 @@ function updateProjectView() {
 function renderProjects() {
   if (!grid || !window.SITE_CONTENT) return;
   updateProjectView();
-  grid.innerHTML = '';
+  grid.replaceChildren();
   const query = projectQuery.toLocaleLowerCase();
   const filtered = SITE_CONTENT.projects.map((project,index)=>({project,index})).filter(({project}) => {
     const searchable = [project.name,project.code,...project.platforms,...Object.values(project.description)].join(' ').toLocaleLowerCase();
@@ -205,7 +205,10 @@ window.addEventListener('resize',()=>{
 },{passive:true});
 if (dialog) {
   document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  // Native light-dismiss (closedby="any") is used when supported; this listener is the fallback.
+  if (typeof HTMLDialogElement === 'undefined' || !('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  }
 }
 
 const newsList = document.querySelector('#news-list');
@@ -215,11 +218,38 @@ function renderNews(filter=activeNewsFilter) {
   activeNewsFilter = filter;
   const limit = Number(newsList.dataset.limit || Infinity);
   const items = SITE_CONTENT.news.filter(item=>filter==='ALL'||item.tag===filter).slice(0,limit);
-  newsList.innerHTML='';
+  newsList.replaceChildren();
   items.forEach(item=>{
     const title=window.siteText(item.title), summary=window.siteText(item.summary);
     const article=document.createElement('article');
-    article.innerHTML=`<time datetime="${item.date.replaceAll('.','-')}">${item.date}</time><span>${item.tag}</span><div><h3>${title}</h3>${summary?`<p>${summary}</p>`:''}</div>${item.url?`<a href="${item.url}" target="_blank" rel="noreferrer" aria-label="${title}: ${label('related')}">↗</a>`:'<i>—</i>'}`;
+    const time=document.createElement('time');
+    time.dateTime=item.date.replaceAll('.','-');
+    time.textContent=item.date;
+    const tag=document.createElement('span');
+    tag.textContent=item.tag;
+    const body=document.createElement('div');
+    const heading=document.createElement('h3');
+    heading.textContent=title;
+    body.append(heading);
+    if (summary) {
+      const p=document.createElement('p');
+      p.textContent=summary;
+      body.append(p);
+    }
+    article.append(time,tag,body);
+    if (item.url) {
+      const link=document.createElement('a');
+      link.href=item.url;
+      link.target='_blank';
+      link.rel='noreferrer';
+      link.setAttribute('aria-label',`${title}: ${label('related')}`);
+      link.textContent='↗';
+      article.append(link);
+    } else {
+      const none=document.createElement('i');
+      none.textContent='—';
+      article.append(none);
+    }
     newsList.append(article);
   });
   document.querySelector('.news-empty')?.toggleAttribute('hidden',items.length>0);
