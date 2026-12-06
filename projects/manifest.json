@@ -233,6 +233,20 @@
       "repository": "https://github.com/oriyu90/s3dv-viewer",
       "url": "https://studio-rizi.pages.dev/projects/s3dv-viewer/",
       "hosted": true
+    },
+    {
+      "slug": "movie-bar",
+      "name": "MovieBar",
+      "repository": "https://github.com/oriyu90/movie-bar",
+      "url": "https://studio-rizi.pages.dev/projects/movie-bar/",
+      "hosted": true
+    },
+    {
+      "slug": "interval-timer",
+      "name": "Interval Timer",
+      "repository": "https://github.com/oriyu90/interval-timer",
+      "url": "https://time-d2r.pages.dev/",
+      "hosted": false
     }
   ]
 }

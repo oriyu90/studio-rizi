@@ -47,9 +47,10 @@ async function exists(target) {
 for (const project of manifest.projects) {
   const projectRoot = path.join(publicRoot, 'projects', project.slug);
   if (!project.hosted) {
-    if (project.slug !== 'kizi' || project.url !== 'https://kizi.pages.dev/') {
-      failures.push('Kizi must remain the independent exception');
-    }
+    const externalOk =
+      (project.slug === 'kizi' && project.url === 'https://kizi.pages.dev/') ||
+      (project.slug === 'interval-timer' && project.url === 'https://time-d2r.pages.dev/');
+    if (!externalOk) failures.push(`${project.slug}: external projects must be known exceptions`);
     continue;
   }
 
@@ -199,4 +200,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Site validation passed for ${manifest.projects.filter(project => project.hosted).length} hosted projects; Kizi remains external.`);
+console.log(`Site validation passed for ${manifest.projects.filter(project => project.hosted).length} hosted projects; Kizi and Interval Timer remain external.`);
