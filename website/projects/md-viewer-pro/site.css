@@ -13,7 +13,8 @@
 
 /* β4.0 Rust 版（プレリリース）セクション */
 .beta-section{border-top:1px solid #ffffff2e;margin-top:0}
-.beta-section .download-content{max-width:100%}
+.beta-section{grid-template-columns:1fr}
+.beta-section .download-content{max-width:860px;margin:0 auto;width:100%}
 .beta-section .beta-points{display:grid;gap:14px;margin:34px 0 0;padding:0;list-style:none}
 .beta-section .beta-points li{position:relative;padding-left:22px;color:#c8cbc6;font-size:15px;line-height:1.8}
 .beta-section .beta-points li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--gold);border-radius:50%}
