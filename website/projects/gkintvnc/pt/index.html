@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GlintVNC — visualizador VNC leve e cuidadoso para Mac Intel</title>
 <meta name="description" content="GlintVNC é um visualizador VNC para Macs Intel. Conecte com host e senha e trabalhe no desktop remoto em uma janela própria. Desenho por retângulos alterados, interface em japonês/inglês, senhas só no Keychain e decodificador seguro. Gratuito e open source (MIT).">
-<meta name="keywords" content="GlintVNC, visualizador VNC, desktop remoto, RFB, ZRLE, Rust, Mac Intel, macOS, interface japonesa, interface inglesa, Yuki_Orita">
+<meta name="keywords" content="GlintVNC, GlintVNC for Linux, Linux, Debian, visualizador VNC, desktop remoto, RFB, ZRLE, Rust, Mac Intel, macOS, interface japonesa, interface inglesa, Yuki_Orita">
 <meta name="author" content="Yuki_Orita (折田悠希)">
 <meta name="theme-color" content="#f7f5f1">
 <meta name="color-scheme" content="light">
@@ -70,6 +70,34 @@
       }
     },
     {
+      "@type": "SoftwareApplication",
+      "name": "GlintVNC for Linux",
+      "alternateName": [
+        "グリントVNC Linux"
+      ],
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Linux (Debian 13, x86_64)",
+      "softwareVersion": "1.1.0",
+      "inLanguage": "pt",
+      "description": "O GlintVNC para Linux (Debian 13 / x86_64) é um visualizador VNC rápido com suporte a Tight / Hextile / ZRLE, mapeamento de teclado por tecla física, área de transferência sempre compartilhada e senhas apenas no cofre do sistema. Grátis e open source (MIT).",
+      "url": "https://studio-rizi.pages.dev/projects/gkintvnc/",
+      "downloadUrl": "https://github.com/oriyu90/gkintvnc/releases/download/linux-v1.1.0/glintvnc-linux_1.1.0_amd64.deb",
+      "fileSize": "3653720",
+      "datePublished": "2026-12-23",
+      "releaseNotes": "https://github.com/oriyu90/gkintvnc/releases/tag/linux-v1.1.0",
+      "image": "https://studio-rizi.pages.dev/projects/gkintvnc/assets/og.png",
+      "codeRepository": "https://github.com/oriyu90/gkintvnc",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://studio-rizi.pages.dev/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      }
+    },
+    {
       "@type": "Person",
       "@id": "https://studio-rizi.pages.dev/#person",
       "name": "Yuki_Orita",
@@ -93,7 +121,7 @@
   <div class="shell nav">
     <a class="brand" href="https://studio-rizi.pages.dev/pt/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="gv-mark-header" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#e879f9"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#1b1230"/><path d="M16 4.4c.9 6.3 3.9 9.3 10.2 10.2C19.9 15.5 16.9 18.5 16 24.8c-.9-6.3-3.9-9.3-10.2-10.2C12.1 13.7 15.1 10.7 16 4.4Z" fill="url(#gv-mark-header)"/><circle cx="24.4" cy="7.6" r="1.55" fill="#67e8f9"/></svg><span>GlintVNC</span></a>
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#features">Recursos</a><a href="#start">Como usar</a><a href="#requirements">Requisitos</a><a href="#faq">FAQ</a>
+      <a href="#features">Recursos</a><a href="#start">Como usar</a><a href="#requirements">Requisitos</a><a href="#linux">Linux</a><a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
       <details class="lang">
@@ -212,6 +240,28 @@
         </div>
         <p class="table-note">A verificação ao vivo usou um servidor x11vnc na LAN autorizada pelo proprietário. Servidores no estilo TigerVNC são considerados, mas apenas o x11vnc foi verificado no hardware.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="linux">
+    <div class="shell">
+      <div class="section-head compact">
+        <div>
+          <p class="kicker">LINUX EDITION</p>
+          <h2>A edição para Linux (Debian 13) chegou.</h2>
+        </div>
+      </div>
+      <p>O mesmo GlintVNC agora roda no Linux: renderização diferencial com Tight / Hextile / ZRLE, mapeamento de teclado por tecla física para layouts US, UK, JIS e Apple (seletor de remapeamento só com botões), área de transferência sempre compartilhada e várias janelas simultâneas. As senhas ficam apenas no cofre do sistema.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://github.com/oriyu90/gkintvnc/releases/download/linux-v1.1.0/glintvnc-linux_1.1.0_amd64.deb">Baixar o .deb <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="https://github.com/oriyu90/gkintvnc/releases/download/linux-v1.1.0/GlintVNC-Linux-1.1.0-x86_64.AppImage">Baixar o AppImage <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="file-meta">
+        <li><span>Version</span><em>1.1.0</em></li>
+        <li><span>SHA-256</span><code>69ce11d9a602d30819dcaf55ad63afec483f8bed2ced574dfcd8df41344ffa9b</code></li>
+      </ul>
+      <p class="table-note">v1.1.0 (linux-v1.1.0) · .deb 3.5 MB / AppImage 6.6 MB. SHA-256: .deb <code>69ce11d9a602…</code> / AppImage <code>d341138d6f6a…</code> (texto completo no SHA256SUMS do release)。 <a href="https://github.com/oriyu90/gkintvnc/releases/tag/linux-v1.1.0">GitHub Release</a></p>
+      <p class="table-note">O RFB não é criptografado. Use em uma LAN confiável ou via VPN. TLS / VeNCrypt não são suportados.</p>
     </div>
   </section>
 
