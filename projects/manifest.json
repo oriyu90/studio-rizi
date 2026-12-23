@@ -247,6 +247,13 @@
       "repository": "https://github.com/oriyu90/interval-timer",
       "url": "https://time-d2r.pages.dev/",
       "hosted": false
+    },
+    {
+      "slug": "waterfox-local",
+      "name": "waterfox-local",
+      "repository": "https://github.com/oriyu90/waterfox-local",
+      "url": "https://studio-rizi.pages.dev/projects/waterfox-local/",
+      "hosted": true
     }
   ]
 }
