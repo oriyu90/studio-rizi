@@ -248,3 +248,18 @@ h1.page-title{font-size:clamp(42px,5.5vw,76px);font-weight:800;
   .thumb-b{background:#262626}
   .thumb-c{background:#333333}
 }
+
+/* ---------- product detail ---------- */
+.article figure{margin:0 0 1.8em}
+.article figure img{border:1px solid var(--line-soft)}
+.article figcaption{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7}
+.article pre{background:var(--panel);border:1px solid var(--line-soft);
+  padding:24px;overflow-x:auto;font-size:14px;line-height:1.9;margin:0 0 1.6em}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.article ol{padding-left:1.4em;margin:0 0 1.6em}
+.article ol li{margin:.45em 0;line-height:1.9}
+.feature-list{list-style:none;padding:0;margin:0 0 1.6em;border-top:2px solid var(--line)}
+.feature-list li{border-bottom:1px solid var(--line-soft);padding:22px 0;margin:0}
+.feature-list strong{display:block;font-size:17px;margin-bottom:6px}
+.feature-list span{color:var(--sub);font-size:15px;line-height:1.9}
+.link-row{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 1.6em}
