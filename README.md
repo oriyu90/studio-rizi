@@ -1,6 +1,6 @@
 # studio-rizi
 
-studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋号ホームページです。プロダクトの紹介と独自記事の配信を担います。個人開発は yukiorita 側に置き、サービスとして育てるものは studio-rizi 側へ「ランクアップ」させます。
+studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋号ホームページです。プロダクトの紹介と独自記事の配信を担います。基本はすべて yukiorita 側に流し、studio-rizi 側へ「ランクアップ」させるのはオーナーが認めたものだけです（Tango pro が第1号）。
 
 - 公開URL: https://studio-rizi.pages.dev/
 - 公開対象: `website/`

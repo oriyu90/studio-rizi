@@ -1,6 +1,6 @@
 # studio-rizi repository guide
 
-このリポジトリは屋号 studio-rizi のホームページ `https://studio-rizi.pages.dev/` を管理する。位置づけはプロダクト紹介と独自記事配信のサイト。個人開発は yukiorita 側、サービスとして育てるものは studio-rizi 側へ「ランクアップ」させる。
+このリポジトリは屋号 studio-rizi のホームページ `https://studio-rizi.pages.dev/` を管理する。位置づけはプロダクト紹介と独自記事配信のサイト。基本はすべて yukiorita 側に流し、studio-rizi 側へ「ランクアップ」させるのはオーナーが認めたものだけ（例外。Tango pro が第1号）。
 
 - 個人ポートフォリオとプロジェクト紹介サイトは 2026-12-26 に `https://yukiorita.pages.dev/`（`oriyu90/yukiorita`）へ移行済み。紹介サイトの更新はそちらで行う。
 - `website/_redirects` の301（旧パス → yukiorita）は SEO と既存リンク維持のため削除しない。最低180日維持する。
