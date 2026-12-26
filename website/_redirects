@@ -10,3 +10,7 @@
 /profile.html https://yukiorita.pages.dev/profile.html 301
 /assets/* https://yukiorita.pages.dev/assets/:splat 301
 /sitemap.xml https://yukiorita.pages.dev/sitemap.xml 301
+
+# Aboutページはトップに統合（2026-12-27）
+/about/ / 301
+/about / 301
