@@ -1,6 +1,6 @@
 # 個人ポートフォリオは yukiorita.pages.dev へ移行済み（2026-12-26）
-# Tango pro の移行案内ページと Web版（旧オリジンの学習データ書き出し用）はこのドメインに残すため、
-# /projects/tango-pro/ と /projects/tango-pro/web/* はリダイレクト対象から外れている（静的ファイルが優先される）。
+# Tango pro は studio-rizi のプロジェクト第1号で、Web版の正規オリジンはこのドメイン。
+# /projects/tango-pro/web/* はリダイレクトせずここで配信する。紹介ページ /projects/tango-pro/ は yukiorita 側へ301。
 /projects/tango-pro/web/* /projects/tango-pro/web/:splat 200
 /projects/* https://yukiorita.pages.dev/projects/:splat 301
 /en/* https://yukiorita.pages.dev/en/:splat 301
