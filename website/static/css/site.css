@@ -182,3 +182,20 @@ h1.page-title{font-size:clamp(34px,5vw,54px);font-weight:900;letter-spacing:-.02
   .topbar{background:rgba(20,20,20,.94)}
   .menu-btn{border-color:#f2f2f2;background:#1f1f1f;color:var(--ink)}
 }
+
+/* ---------- top page refinement ---------- */
+.hero{padding:24px 0 44px;border-bottom:none}
+.hero h1{margin-bottom:28px}
+.hero p{margin:0}
+.hero .hero-lede{font-size:20px;line-height:1.9;color:var(--ink);max-width:38em;font-weight:600}
+.hero .hero-contact{margin-top:28px;padding:24px 28px;background:var(--panel);border-radius:16px;font-size:16px;line-height:1.9;color:var(--sub);max-width:46em}
+.hero .hero-contact a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);text-decoration-thickness:2px;word-break:break-all}
+.section-head{margin-top:24px}
+.developer-note{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.developer-note p{margin:0;color:var(--sub);font-size:15px;max-width:44em}
+.developer-note a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+@media (max-width:900px){
+  .hero{padding-top:12px}
+  .hero .hero-lede{font-size:18px}
+  .hero .hero-contact{padding:20px}
+}
