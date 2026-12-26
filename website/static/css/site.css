@@ -162,3 +162,10 @@ h1.page-title{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.03
   .thumb-c{background:#333}
   .feature .visual{background:#161616}
 }
+
+/* sidebar scrollbar — thin and unobtrusive */
+.sidebar{scrollbar-width:thin;scrollbar-color:var(--line-soft) transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-soft);border-radius:999px}
+.sidebar:hover::-webkit-scrollbar-thumb{background:var(--sub)}
