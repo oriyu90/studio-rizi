@@ -1,15 +1,13 @@
-/projects/vocello-jp/ja/* /projects/vocello-jp/:splat 301
-/projects/vocello-jp/assets/index-B3VX5bSz.css /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/index-B9CO2Vgr.js /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/logo-square.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/readme-banner.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/social_preview.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/vocello-header-mark.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/vocello-launch-logo.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/delivery-presets.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/history.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/ios-studio.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/model-downloads.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/voice-cloning.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/screens/voice-design.png /projects/vocello-jp/ 301
-/projects/vocello-jp/assets/voice-samples/* /projects/vocello-jp/ 301
+# 個人ポートフォリオは yukiorita.pages.dev へ移行済み（2026-12-26）
+# Tango pro の移行案内ページと Web版（旧オリジンの学習データ書き出し用）はこのドメインに残すため、
+# /projects/tango-pro/ と /projects/tango-pro/web/* はリダイレクト対象から外れている（静的ファイルが優先される）。
+/projects/tango-pro/ /projects/tango-pro/index.html 200
+/projects/tango-pro/web/* /projects/tango-pro/web/:splat 200
+/projects/* https://yukiorita.pages.dev/projects/:splat 301
+/en/* https://yukiorita.pages.dev/en/:splat 301
+/zh/* https://yukiorita.pages.dev/zh/:splat 301
+/pt/* https://yukiorita.pages.dev/pt/:splat 301
+/news.html https://yukiorita.pages.dev/news.html 301
+/profile.html https://yukiorita.pages.dev/profile.html 301
+/assets/* https://yukiorita.pages.dev/assets/:splat 301
+/sitemap.xml https://yukiorita.pages.dev/sitemap.xml 301

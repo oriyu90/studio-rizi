@@ -1,33 +1,10 @@
-# Studio Rizi repository guide
+# studio-rizi repository guide
 
-このリポジトリは、Studio Rizi公式サイトと、Kiziを除く全プロジェクトの紹介サイトを一元管理する。
+このリポジトリは会社（studio-rizi）用サイト `https://studio-rizi.pages.dev/` を管理する。
 
-## 最初に読むもの
-
-1. `ARCHITECTURE.md`
-2. `MIGRATION-INVENTORY.md`
-3. `PROJECT-CARD-RULES.md`
-4. `oriyu90/common-rules-document` の `common rules.md`
-5. 同リポジトリの `STUDIO-RIZI-PROJECT-HOSTING.md`
-
-## 重要ルール
-
+- 個人ポートフォリオとプロジェクト紹介サイトは 2026-12-26 に `https://yukiorita.pages.dev/`（`oriyu90/yukiorita`）へ移行済み。紹介サイトの更新はそちらで行う。
+- `website/_redirects` の301（旧パス → yukiorita）は SEO と既存リンク維持のため削除しない。最低180日維持する。
+- Tango pro の移行案内と Web版（`/projects/tango-pro/`、`/projects/tango-pro/web/`）は旧オリジンの学習データ書き出し用に残す。`website/_headers` の COOP/COEP を外さない。Web bundle は生成物なので手編集しない。
 - `https://kizi.pages.dev/` は独立運用を維持し、移管しない。
-- その他の紹介サイトの正規URLは `https://studio-rizi.pages.dev/projects/<slug>/` とする。
-- 共通部品・フォント・画像・依存関係を案件ごとにコピーしない。
-- `projects/manifest.json` を案件URLと配置の一次情報とする。
-- Cloudflare Pagesが公開する `website/` だけに公開ファイルを置く。
-- 各案件の公開ファイルは `website/projects/<slug>/` に置く。
-- Tango pro Webの生成bundleはTango-pro repositoryの`stage_web_for_pages.sh`から`website/projects/tango-pro/web/`へ同期し、生成物を手編集しない。
-- 案件固有の `robots.txt` とサイトマップを複製せず、`website/robots.txt` と `website/sitemap.xml` へ集約する。
-- 旧サイトは新URLの公開確認後に301リダイレクトへ切り替える。
-- 一度に全案件を移さず、`MIGRATION-INVENTORY.md` の順序で段階移行する。
-
-## 作業完了前
-
-- 既存サイトの表示を壊していないことを確認する。
-- ルート相対URLが `/projects/<slug>/` 配下で正しく解決されることを確認する。
-- canonical、OGP、JSON-LD、サイトマップを新しい正規URLへ揃える。
-- 公開ファイル数と内容が同一の重複ファイルを検査する。
-- 旧URLを消す前にページ単位の301対応表を用意する。
-- `npm test` を実行する。
+- Cloudflare Pages が公開するのは `website/` のみ。`main` への push で自動デプロイされる。
+- 紹介サイト運用の一次情報は `oriyu90/common-rules-document` の `common rules.md` と `STUDIO-RIZI-PROJECT-HOSTING.md`。
