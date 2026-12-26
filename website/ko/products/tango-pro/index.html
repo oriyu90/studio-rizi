@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--i18n:redirect-->
+<script>
+(function(){try{
+var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
+var p=location.pathname,m=p.match(/^\/(en|zh|pt|es|ar|fr|de|ru|ko)(\/|$)/);
+var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
+if(rest.charAt(0)!=='/')rest='/'+rest;
+var saved=null;try{saved=localStorage.getItem('studio-rizi-lang')}catch(e){}
+var want=null;
+if(saved&&L.indexOf(saved)>=0)want=saved;
+else if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
+for(var i=0;i<ls.length;i++){var c=String(ls[i]).toLowerCase().split('-')[0];
+if(L.indexOf(c)>=0){want=c;break}}}
+if(want&&want!==cur){
+location.replace((want==='ja'?'':'/'+want)+rest+location.search+location.hash)}
+}catch(e){}})();
+</script>
+<!--/i18n:redirect-->
+<title>Tango pro — CSV로 이어가는 단어장 | studio-rizi</title>
+<meta name="description" content="Tango pro는 자신의 CSV를 가져와 4지선다·타이핑·읽어주기로 학습할 수 있는 단어장 앱입니다. Web / Android / macOS 지원. 등록은 불필요하며 학습 기록은 기기 안에 저장됩니다.">
+<link rel="canonical" href="https://studio-rizi.pages.dev/ko/products/tango-pro/">
+<!--i18n:hreflang-->
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/products/tango-pro/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/products/tango-pro/">
+<link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/products/tango-pro/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/products/tango-pro/">
+<link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/products/tango-pro/">
+<link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/products/tango-pro/">
+<link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/products/tango-pro/">
+<link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/products/tango-pro/">
+<link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/products/tango-pro/">
+<link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/products/tango-pro/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/products/tango-pro/">
+<!--/i18n:hreflang-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="studio-rizi">
+<meta property="og:title" content="Tango pro — CSV로 이어가는 단어장 | studio-rizi">
+<meta property="og:description" content="Tango pro는 자신의 CSV를 가져와 4지선다·타이핑·읽어주기로 학습할 수 있는 단어장 앱입니다. Web / Android / macOS 지원. 등록은 불필요하며 학습 기록은 기기 안에 저장됩니다.">
+<meta property="og:url" content="https://studio-rizi.pages.dev/ko/products/tango-pro/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/static/img/tango-pro-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="열린 학습 노트와 진척을 나타내는 단어 카드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/static/img/tango-pro-og.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/img/favicon-black.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/static/img/favicon-white.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a class="logo" href="/ko/"><span>studio-rizi<span class="dot">.</span></span></a>
+    </div>
+    <nav class="nav" aria-label="메인 내비게이션">
+        <a href="/ko/">TOP</a>
+        <a href="/ko/news/">NEWS</a>
+        <a href="/ko/products/" aria-current="page">PRODUCT</a>
+    </nav>
+    <div class="side-box">
+      <h2>링크</h2>
+      <ul>
+        <li><a href="https://yukiorita.pages.dev/">yukiorita(개인 포트폴리오)</a></li>
+        <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
+        <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
+        <li><a href="https://huggingface.co/studio-rizi">Hugging Face: studio-rizi</a></li>
+      </ul>
+    </div>
+    <!--i18n:switcher-->
+    <div class="side-box lang-box">
+      <h2>언어</h2>
+      <ul class="lang-list">
+        <li><a href="/products/tango-pro/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/en/products/tango-pro/" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="/zh/products/tango-pro/" hreflang="zh" lang="zh" data-lang="zh">中文</a></li>
+        <li><a href="/pt/products/tango-pro/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li>
+        <li><a href="/es/products/tango-pro/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/ar/products/tango-pro/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li>
+        <li><a href="/fr/products/tango-pro/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/products/tango-pro/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/ru/products/tango-pro/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li>
+        <li><a href="/ko/products/tango-pro/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li>
+      </ul>
+    </div>
+    <!--/i18n:switcher-->
+    <div class="side-foot">© 2026 studio-rizi</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="main">
+    <header class="topbar">
+      <a class="logo" href="/ko/"><span>studio-rizi<span class="dot">.</span></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-label="메뉴 열기"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </header>
+    <main class="wrap">
+      <article class="article article-wide">
+        
+        <div class="product-hero">
+          <img class="icon" src="/static/img/tango-pro-icon.png" alt="Tango pro 앱 아이콘" width="512" height="512">
+          <div>
+            <h1>Tango pro</h1>
+            <p class="product-lede">자신의 단어 목록을 그대로 학습에 사용할 수 있는 단어장 앱입니다. CSV를 가져와 4지선다·타이핑·읽어주기로 학습할 수 있습니다. 계정 등록은 불필요하며 학습 기록은 기기 안에 저장됩니다.</p>
+            <div class="btn-row">
+              <a class="btn accent" href="/projects/tango-pro/web/">웹 버전 열기</a>
+              <a class="btn ghost" href="#download">다운로드</a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div><dt>지원 플랫폼</dt><dd>Web / Android / macOS</dd></div>
+          <div><dt>가격</dt><dd>무료(오픈 소스 / GPL-3.0)</dd></div>
+          <div><dt>최신 버전</dt><dd>v2.1.0</dd></div>
+          <div><dt>데이터 저장</dt><dd>기기 내(등록 불필요)</dd></div>
+        </dl>
+
+        <h2>개요</h2>
+        <p>Tango pro는 내 CSV를 단어장으로 가져와 출제부터 복습, 반복 회차까지 하나의 앱으로 완결하는 학습 도구입니다. 기본으로 17권의 단어장을 탑재하고 있어 설치 직후부터 학습을 시작할 수 있습니다. 직접 만든 단어 목록도 파일 또는 텍스트 붙여넣기로 추가할 수 있으며 최대 10만 레코드까지 다룰 수 있습니다.</p>
+        <p>학습 진척은 단어장마다 기록되며, 모든 단어를 학습하면 다음 회차로 진행합니다. 기록은 모두 기기 안에 저장되며, 학습 기록 ZIP 내보내기와 가져오기를 통해 Web·Android·macOS 사이에서 이전할 수 있습니다.</p>
+
+        <figure>
+          <img src="/static/img/tango-pro-og.png" width="1200" height="630" alt="열린 학습 노트, 진척표, 색상 구분한 단어 카드">
+          <figcaption>단어장마다 진척을 쌓고, 반복 회차로 정착을 확인할 수 있습니다.</figcaption>
+        </figure>
+
+        <h2>주요 기능</h2>
+        <ul class="feature-list">
+          <li><strong>기본 탑재 단어장</strong><span>중국어 기본 단어와 Lv.1~Lv.8의 영어 단어·영어 숙어, 합쳐 17권을 탑재. 자신의 CSV도 추가할 수 있습니다.</span></li>
+          <li><strong>4지선다와 타이핑</strong><span>출제 방향, 태그, 범위, 문제 수를 단어장마다 설정·저장할 수 있습니다. 영어·중국어·프랑스어·포르투갈어 읽어주기를 지원합니다.</span></li>
+          <li><strong>글자 크기 조정</strong><span>문제문과 선택지의 글자 크기를 작게·표준·크게·특대 4단계에서 선택할 수 있습니다. 긴 선택지도 줄을 바꿔 끝까지 읽을 수 있는 표시가 됩니다.</span></li>
+          <li><strong>회차와 진척 시각화</strong><span>모든 단어를 한 번 학습하면 2회차로 진행하며, 회차마다 배색이 바뀝니다. 5회차 이후에도 회차 수를 확인할 수 있습니다.</span></li>
+          <li><strong>심플 모드</strong><span>진척을 바와 퍼센트 표시로 정리하고, 출제 설정은 필요할 때만 여는 집중용 표시입니다. 학습 시작 버튼은 항상 보이는 위치에 있습니다.</span></li>
+          <li><strong>학습 기록 이전</strong><span>학습 기록 ZIP 내보내기/가져오기로 단어장과 성적을 플랫폼 간에 이전할 수 있습니다.</span></li>
+        </ul>
+
+        <h2>CSV 형식</h2>
+        <p>CSV는 '대상 언어, 한국어 번역, 태그, 발음'의 4열이 기본입니다. 태그와 발음은 생략할 수 있습니다. 문자 코드는 UTF-8이며, 따옴표 안의 쉼표나 줄바꿈도 지원합니다. 자세한 사양은 <a href="https://github.com/oriyu90/Tango-pro/blob/main/docs/CSV_FORMAT.md">CSV 형식 문서</a>를 참조하세요.</p>
+        <pre><code>apple,사과,명사,æpl
+"take care of",돌보다,숙어,
+你好,안녕하세요,인사,nǐ hǎo</code></pre>
+
+        <h2 id="download">다운로드</h2>
+        <p>최신 버전은 v2.1.0입니다. GPL-3.0으로 공개하는 무료 오픈 소스 앱으로, 배포 파일과 SHA-256 체크섬은 <a href="https://github.com/oriyu90/Tango-pro/releases/tag/v2.1.0">GitHub Release</a>에서 확인할 수 있습니다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <h3>Web</h3>
+            <p>설치 불필요로 브라우저에서 바로 사용할 수 있습니다. 학습 데이터는 이 기기의 브라우저 안에 저장됩니다.</p>
+            <a class="btn accent" href="/projects/tango-pro/web/">웹 버전 열기</a>
+          </div>
+          <div class="dl-card">
+            <h3>Android</h3>
+            <p>서명된 APK(v2.1.0, versionCode 7). 이미 공개된 버전과 호환되는 인증서로 서명했습니다.</p>
+            <a class="btn primary" href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/Tango-pro-2.1.0-android.apk">APK 받기</a>
+          </div>
+          <div class="dl-card">
+            <h3>macOS</h3>
+            <p>Apple Silicon/Intel 지원 universal DMG(macOS 13 이후). ad-hoc 서명·미공증입니다.</p>
+            <a class="btn primary" href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/Tango-pro-2.1.0-universal.dmg">DMG 받기</a>
+          </div>
+        </div>
+        <p class="note">업데이트나 이전 전에 설정 화면에서 학습 기록 ZIP을 저장해 주세요.</p>
+
+        <h2>설치</h2>
+        <p>스토어를 거치지 않는 배포이므로, 파일은 반드시 이 공식 사이트 또는 GitHub Release에서 받아 주세요.</p>
+        <h3>Android</h3>
+        <ol>
+          <li>공식 APK를 Android 기기로 다운로드합니다.</li>
+          <li>알림 또는 '파일' 앱에서 <code>Tango-pro-2.1.0-android.apk</code> 파일을 여세요.</li>
+          <li>제공처로부터의 설치 허용을 요청받은 경우, 경고와 파일 이름을 확인한 뒤 그 다운로드 출처에만 허용합니다.</li>
+          <li>'설치'를 선택하고 완료 후 Tango pro를 여세요. 기기나 지역에 따라 추가 안전 확인이 표시될 수 있습니다.</li>
+        </ol>
+        <p class="note"><a href="https://support.google.com/android/answer/9457058?hl=ko" target="_blank" rel="noopener noreferrer">Google의 안전 관련 안내</a></p>
+        <h3>macOS</h3>
+        <ol>
+          <li>공식 DMG를 Mac으로 다운로드해 여세요.</li>
+          <li>'Tango pro'를 같은 화면의 'Applications'로 드래그하고, 복사 후 DMG를 꺼내세요.</li>
+          <li>응용 프로그램 폴더에서 Tango pro를 한 번 여세요. 개발자를 확인할 수 없다는 경고가 나오면 일단 닫으세요.</li>
+          <li>체크섬과 입수처를 확인할 수 있는 경우에만 '시스템 설정' → '개인정보 보호 및 보안' → '그래도 열기'를 선택하세요.</li>
+        </ol>
+        <p class="note"><a href="https://support.apple.com/ko-kr/102445" target="_blank" rel="noopener noreferrer">Apple의 Gatekeeper 안내</a></p>
+        <div class="callout">
+          <p><strong>안전 확인.</strong> macOS 버전은 ad-hoc 서명·미공증입니다. 파일 이름과 <a href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/CHECKSUMS_v2.1.0.txt">SHA-256 체크섬</a>을 확인하고, 알 수 없는 배포처에서 받은 파일은 열지 마세요.</p>
+        </div>
+
+        <h2>지원</h2>
+        <p>버그 보고와 업데이트 소식은 Discord에서 받고 있습니다. 소스 코드와 릴리스 정보는 GitHub에서 공개하고 있습니다.</p>
+        <nav class="link-row" aria-label="지원과 관련 링크">
+          <a href="https://discord.gg/KbTAMnkvQz" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/oriyu90/Tango-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/oriyu90/Tango-pro/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">서드파티 라이브러리 정보</a>
+        </nav>
+
+        <a class="back-link" href="/ko/products/">← 제품 목록으로 돌아가기</a>
+      </article>
+      <footer class="footer">
+        <nav aria-label="푸터 내비게이션">
+          <a href="/ko/">홈</a><a href="/ko/news/">뉴스</a><a href="/ko/products/">제품</a>
+        </nav>
+        <span>studio-rizi</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>

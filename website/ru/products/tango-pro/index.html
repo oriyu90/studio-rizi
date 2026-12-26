@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--i18n:redirect-->
+<script>
+(function(){try{
+var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
+var p=location.pathname,m=p.match(/^\/(en|zh|pt|es|ar|fr|de|ru|ko)(\/|$)/);
+var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
+if(rest.charAt(0)!=='/')rest='/'+rest;
+var saved=null;try{saved=localStorage.getItem('studio-rizi-lang')}catch(e){}
+var want=null;
+if(saved&&L.indexOf(saved)>=0)want=saved;
+else if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
+for(var i=0;i<ls.length;i++){var c=String(ls[i]).toLowerCase().split('-')[0];
+if(L.indexOf(c)>=0){want=c;break}}}
+if(want&&want!==cur){
+location.replace((want==='ja'?'':'/'+want)+rest+location.search+location.hash)}
+}catch(e){}})();
+</script>
+<!--/i18n:redirect-->
+<title>Tango pro — словарные карточки по CSV | studio-rizi</title>
+<meta name="description" content="Tango pro — приложение для изучения слов, в которое можно импортировать собственный CSV и учиться с помощью выбора из четырёх вариантов, ввода текста и озвучивания. Для Web / Android / macOS. Регистрация не требуется; записи обучения хранятся на устройстве.">
+<link rel="canonical" href="https://studio-rizi.pages.dev/ru/products/tango-pro/">
+<!--i18n:hreflang-->
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/products/tango-pro/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/products/tango-pro/">
+<link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/products/tango-pro/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/products/tango-pro/">
+<link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/products/tango-pro/">
+<link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/products/tango-pro/">
+<link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/products/tango-pro/">
+<link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/products/tango-pro/">
+<link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/products/tango-pro/">
+<link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/products/tango-pro/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/products/tango-pro/">
+<!--/i18n:hreflang-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="studio-rizi">
+<meta property="og:title" content="Tango pro — словарные карточки по CSV | studio-rizi">
+<meta property="og:description" content="Tango pro — приложение для изучения слов, в которое можно импортировать собственный CSV и учиться с помощью выбора из четырёх вариантов, ввода текста и озвучивания. Для Web / Android / macOS. Регистрация не требуется; записи обучения хранятся на устройстве.">
+<meta property="og:url" content="https://studio-rizi.pages.dev/ru/products/tango-pro/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/static/img/tango-pro-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Открытая учебная тетрадь и карточки слов, показывающие прогресс">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/static/img/tango-pro-og.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/img/favicon-black.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/static/img/favicon-white.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a class="logo" href="/ru/"><span>studio-rizi<span class="dot">.</span></span></a>
+    </div>
+    <nav class="nav" aria-label="Основная навигация">
+        <a href="/ru/">TOP</a>
+        <a href="/ru/news/">NEWS</a>
+        <a href="/ru/products/" aria-current="page">PRODUCT</a>
+    </nav>
+    <div class="side-box">
+      <h2>Ссылки</h2>
+      <ul>
+        <li><a href="https://yukiorita.pages.dev/">yukiorita (личное портфолио)</a></li>
+        <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
+        <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
+        <li><a href="https://huggingface.co/studio-rizi">Hugging Face: studio-rizi</a></li>
+      </ul>
+    </div>
+    <!--i18n:switcher-->
+    <div class="side-box lang-box">
+      <h2>Язык</h2>
+      <ul class="lang-list">
+        <li><a href="/products/tango-pro/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/en/products/tango-pro/" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="/zh/products/tango-pro/" hreflang="zh" lang="zh" data-lang="zh">中文</a></li>
+        <li><a href="/pt/products/tango-pro/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li>
+        <li><a href="/es/products/tango-pro/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/ar/products/tango-pro/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li>
+        <li><a href="/fr/products/tango-pro/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/products/tango-pro/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/ru/products/tango-pro/" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a></li>
+        <li><a href="/ko/products/tango-pro/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+      </ul>
+    </div>
+    <!--/i18n:switcher-->
+    <div class="side-foot">© 2026 studio-rizi</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="main">
+    <header class="topbar">
+      <a class="logo" href="/ru/"><span>studio-rizi<span class="dot">.</span></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-label="Открыть меню"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </header>
+    <main class="wrap">
+      <article class="article article-wide">
+        
+        <div class="product-hero">
+          <img class="icon" src="/static/img/tango-pro-icon.png" alt="Значок приложения Tango pro" width="512" height="512">
+          <div>
+            <h1>Tango pro</h1>
+            <p class="product-lede">Приложение для изучения слов, позволяющее использовать собственный список слов непосредственно для учёбы. Импортируйте CSV и учитесь с помощью выбора из четырёх вариантов, ввода текста и озвучивания. Регистрация учётной записи не требуется; записи обучения хранятся на устройстве.</p>
+            <div class="btn-row">
+              <a class="btn accent" href="/projects/tango-pro/web/">Открыть веб-версию</a>
+              <a class="btn ghost" href="#download">Загрузка</a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div><dt>Платформы</dt><dd>Web / Android / macOS</dd></div>
+          <div><dt>Цена</dt><dd>Бесплатно (открытый исходный код / GPL-3.0)</dd></div>
+          <div><dt>Последняя версия</dt><dd>v2.1.0</dd></div>
+          <div><dt>Хранение данных</dt><dd>На устройстве (регистрация не требуется)</dd></div>
+        </dl>
+
+        <h2>Обзор</h2>
+        <p>Tango pro — учебный инструмент, который импортирует ваш CSV как набор словарных карточек и объединяет в одном приложении всё: от вопросов и повторения до последующих кругов. Поскольку предустановлено 17 наборов, учиться можно сразу после установки. Собственные списки слов можно добавлять файлом или вставкой текста — до 100 000 записей.</p>
+        <p>Прогресс обучения записывается для каждого набора; когда все слова изучены, начинается следующий круг. Все записи хранятся на устройстве, а экспорт и импорт ZIP-файла с записями обучения позволяют переносить их между Web, Android и macOS.</p>
+
+        <figure>
+          <img src="/static/img/tango-pro-og.png" width="1200" height="630" alt="Открытая учебная тетрадь, таблица прогресса и карточки слов с цветовой маркировкой">
+          <figcaption>Накапливайте прогресс по каждому набору и проверяйте закрепление материала в последующих кругах.</figcaption>
+        </figure>
+
+        <h2>Основные возможности</h2>
+        <ul class="feature-list">
+          <li><strong>Предустановленные наборы слов</strong><span>Включено 17 наборов: базовая китайская лексика, а также английские слова и выражения уровней Lv.1–Lv.8. Можно добавлять и собственные CSV.</span></li>
+          <li><strong>Выбор из четырёх вариантов и ввод текста</strong><span>Направление вопросов, теги, диапазон и количество вопросов можно настраивать и сохранять для каждого набора. Озвучивание поддерживается для английского, китайского, французского и португальского языков.</span></li>
+          <li><strong>Настройка размера шрифта</strong><span>Размер шрифта вопросов и вариантов ответа можно выбрать из четырёх: маленький, стандартный, большой и очень большой. Длинные варианты переносятся на следующую строку, чтобы их можно было прочитать полностью.</span></li>
+          <li><strong>Визуализация кругов и прогресса</strong><span>После первого изучения всех слов начинается второй круг; цветовая схема меняется с каждым кругом. Количество кругов можно проверить и начиная с пятого.</span></li>
+          <li><strong>Простой режим</strong><span>Режим для концентрации: прогресс показан полосой и в процентах, а настройки вопросов открываются только при необходимости. Кнопка начала обучения всегда на виду.</span></li>
+          <li><strong>Перенос записей обучения</strong><span>Экспорт и импорт ZIP-файла с записями обучения позволяют переносить наборы слов и результаты между платформами.</span></li>
+        </ul>
+
+        <h2>Формат CSV</h2>
+        <p>CSV в основном состоит из четырёх столбцов: «изучаемый язык, русский перевод, тег, произношение». Тег и произношение можно опускать. Кодировка — UTF-8; поддерживаются запятые и переносы строк внутри кавычек. Подробную спецификацию см. в <a href="https://github.com/oriyu90/Tango-pro/blob/main/docs/CSV_FORMAT.md">документации по формату CSV</a>.</p>
+        <pre><code>apple,яблоко,существительное,æpl
+"take care of",заботиться о,устойчивое выражение,
+你好,здравствуйте,приветствие,nǐ hǎo</code></pre>
+
+        <h2 id="download">Загрузка</h2>
+        <p>Последняя версия — v2.1.0. Это бесплатное приложение с открытым исходным кодом под лицензией GPL-3.0; файлы распространения и контрольную сумму SHA-256 можно найти по адресу <a href="https://github.com/oriyu90/Tango-pro/releases/tag/v2.1.0">GitHub Release</a>.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <h3>Web</h3>
+            <p>Установка не требуется — можно сразу пользоваться в браузере. Данные обучения хранятся в браузере этого устройства.</p>
+            <a class="btn accent" href="/projects/tango-pro/web/">Открыть веб-версию</a>
+          </div>
+          <div class="dl-card">
+            <h3>Android</h3>
+            <p>Подписанный APK (v2.1.0, versionCode 7). Подписан сертификатом, совместимым с уже опубликованной версией.</p>
+            <a class="btn primary" href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/Tango-pro-2.1.0-android.apk">Скачать APK</a>
+          </div>
+          <div class="dl-card">
+            <h3>macOS</h3>
+            <p>Универсальный DMG для Apple Silicon / Intel (macOS 13 и новее). Подпись ad-hoc, без нотаризации.</p>
+            <a class="btn primary" href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/Tango-pro-2.1.0-universal.dmg">Скачать DMG</a>
+          </div>
+        </div>
+        <p class="note">Перед обновлением или переносом сохраните ZIP-файл с записями обучения на экране настроек.</p>
+
+        <h2>Установка</h2>
+        <p>Поскольку распространение осуществляется не через магазин, обязательно получайте файлы с этого официального сайта или из GitHub Release.</p>
+        <h3>Android</h3>
+        <ol>
+          <li>Скачайте официальный APK на устройство Android.</li>
+          <li>Откройте <code>Tango-pro-2.1.0-android.apk</code> из уведомления или приложения «Файлы».</li>
+          <li>Если будет запрошено разрешение на установку из этого источника, проверьте предупреждение и имя файла и разрешите установку только для этого источника загрузки.</li>
+          <li>Выберите «Установить», а после завершения откройте Tango pro. В зависимости от устройства и региона могут отображаться дополнительные проверки безопасности.</li>
+        </ol>
+        <p class="note"><a href="https://support.google.com/android/answer/9457058?hl=ru" target="_blank" rel="noopener noreferrer">Информация Google о безопасности</a></p>
+        <h3>macOS</h3>
+        <ol>
+          <li>Скачайте официальный DMG на Mac и откройте его.</li>
+          <li>Перетащите «Tango pro» в «Applications» в том же окне, а после копирования извлеките DMG.</li>
+          <li>Один раз откройте Tango pro из папки приложений. Если появится предупреждение о невозможности проверить разработчика, сначала закройте его.</li>
+          <li>Только если вы смогли проверить контрольную сумму и источник, выберите «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть».</li>
+        </ol>
+        <p class="note"><a href="https://support.apple.com/ru-ru/102445" target="_blank" rel="noopener noreferrer">Информация Apple о Gatekeeper</a></p>
+        <div class="callout">
+          <p><strong>Проверка безопасности.</strong> Версия для macOS подписана ad-hoc и не нотаризована. Проверьте имя файла и <a href="https://github.com/oriyu90/Tango-pro/releases/download/v2.1.0/CHECKSUMS_v2.1.0.txt">контрольную сумму SHA-256</a> и не открывайте файлы из неизвестных источников.</p>
+        </div>
+
+        <h2>Поддержка</h2>
+        <p>Сообщения об ошибках и новости об обновлениях мы принимаем в Discord. Исходный код и информацию о релизах публикуем на GitHub.</p>
+        <nav class="link-row" aria-label="Поддержка и связанные ссылки">
+          <a href="https://discord.gg/KbTAMnkvQz" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/oriyu90/Tango-pro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/oriyu90/Tango-pro/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">Информация о сторонних библиотеках</a>
+        </nav>
+
+        <a class="back-link" href="/ru/products/">← Назад к списку продуктов</a>
+      </article>
+      <footer class="footer">
+        <nav aria-label="Навигация в подвале">
+          <a href="/ru/">Главная</a><a href="/ru/news/">Новости</a><a href="/ru/products/">Продукты</a>
+        </nav>
+        <span>studio-rizi</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>

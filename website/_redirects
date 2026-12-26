@@ -3,9 +3,14 @@
 # /projects/tango-pro/web/* はリダイレクトせずここで配信する。紹介ページ /projects/tango-pro/ は yukiorita 側へ301。
 /projects/tango-pro/web/* /projects/tango-pro/web/:splat 200
 /projects/* https://yukiorita.pages.dev/projects/:splat 301
-/en/* https://yukiorita.pages.dev/en/:splat 301
-/zh/* https://yukiorita.pages.dev/zh/:splat 301
-/pt/* https://yukiorita.pages.dev/pt/:splat 301
+# /en/ /zh/ /pt/ は studio-rizi 多言語版（2026-12-27〜）が使うため、
+# 旧ポートフォリオの言語別ページだけ個別に301を維持する
+/en/news.html https://yukiorita.pages.dev/en/news.html 301
+/en/profile.html https://yukiorita.pages.dev/en/profile.html 301
+/zh/news.html https://yukiorita.pages.dev/zh/news.html 301
+/zh/profile.html https://yukiorita.pages.dev/zh/profile.html 301
+/pt/news.html https://yukiorita.pages.dev/pt/news.html 301
+/pt/profile.html https://yukiorita.pages.dev/pt/profile.html 301
 /news.html https://yukiorita.pages.dev/news.html 301
 /profile.html https://yukiorita.pages.dev/profile.html 301
 /assets/* https://yukiorita.pages.dev/assets/:splat 301

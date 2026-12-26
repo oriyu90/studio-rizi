@@ -1,10 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://studio-rizi.pages.dev/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/news/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/products/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/products/tango-pro/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/news/2026-12-27-tango-pro-project-1/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/news/2026-12-27-studio-rizi-launch/</loc></url>
-  <url><loc>https://studio-rizi.pages.dev/news/2026-12-26-site-migration/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://studio-rizi.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/news/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/news/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/news/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/news/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/news/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/news/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/news/2026-12-27-tango-pro-project-1/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/news/2026-12-27-tango-pro-project-1/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/news/2026-12-27-tango-pro-project-1/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/news/2026-12-27-studio-rizi-launch/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/news/2026-12-27-studio-rizi-launch/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/news/2026-12-27-studio-rizi-launch/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/news/2026-12-26-site-migration/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/news/2026-12-26-site-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/news/2026-12-26-site-migration/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/products/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/products/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/products/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/products/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/products/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/products/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/products/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/products/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/products/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/products/tango-pro/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/products/tango-pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/products/tango-pro/"/>
+  </url>
+  <url>
+    <loc>https://studio-rizi.pages.dev/tango-pro-migration/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/tango-pro-migration/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/tango-pro-migration/"/>
+  </url>
 </urlset>

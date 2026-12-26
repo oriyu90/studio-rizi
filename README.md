@@ -21,7 +21,8 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 | `/tango-pro-migration/` | Tango pro Web版の案内 | `website/tango-pro-migration/index.html` |
 
 - 共通スタイル: `website/static/css/site.css`（左サイドバー＋カード型一覧、モバイルはハンバーガー）
-- 共通JS: `website/static/js/site.js`（モバイルメニューの開閉のみ）
+- 共通JS: `website/static/js/site.js`（モバイルメニューの開閉と言語選択の保存）
+- 多言語: 日本語（ルート）/ en / zh / pt / es / ar（RTL）/ fr / de / ru / ko。日本語ページが正で、`scripts/i18n/translations/<lang>.json` の置換表から `node scripts/i18n/build.mjs` が `website/<lang>/` 配下を生成する（hreflang・言語切替UI・ブラウザ言語による自動誘導・sitemapも生成）。本文を変更したら `scripts/i18n/strings.json` と各翻訳JSONに文字列を追加して再生成すること。生成物は手編集しない。
 - 画像: `website/static/img/`（`/assets/*` は旧サイトの301対象なので使わない）
 - プロダクト詳細は `/projects/*` が旧サイトの301対象のため `/products/` 配下に置く。`/news/` は既存の `/news.html` 301とは別パスで衝突しない。
 - sitemap: `/sitemap.xml` は yukiorita 側への301を維持しているため、このサイトの sitemap は `website/sitemap-studio-rizi.xml`（robots.txt に両方記載）。
@@ -30,7 +31,7 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 
 1. `docs/article-template.html` を `website/news/YYYY-MM-DD-slug/index.html` にコピーし、【要置換】をすべて置き換えて本文を書く。
 2. `website/news/index.html` と `website/index.html` のカード一覧の先頭にカードを追加する（サムネイルは `thumb-a`/`thumb-b`/`thumb-c` のグラデーション＋文字が基本）。
-3. `website/sitemap-studio-rizi.xml` に記事URLを追加する。
+3. 記事の文字列を `scripts/i18n/strings.json` と各翻訳JSONに追加し、`scripts/i18n/build.mjs` の `PAGES` に記事パスを足して `node scripts/i18n/build.mjs` を実行する（各言語版と sitemap が生成される）。
 4. `main` へ push すると自動デプロイされる。
 
 ### プロダクトの追加手順
@@ -41,6 +42,6 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 
 以前このドメインで公開していた個人ポートフォリオとプロジェクト紹介サイトは、[yukiorita.pages.dev](https://yukiorita.pages.dev/)（リポジトリ: `oriyu90/yukiorita`）へ移行しました。
 
-- 旧パス（`/projects/*`、`/en/*`、`/zh/*`、`/pt/*`、`/news.html`、`/profile.html`、`/assets/*`）は `website/_redirects` で yukiorita 側の同じパスへ301リダイレクトします。
+- 旧パス（`/projects/*`、`/news.html`、`/profile.html`、`/assets/*`、旧言語別ページ `/en/news.html` 等）は `website/_redirects` で yukiorita 側の同じパスへ301リダイレクトします。
 - Tango pro は studio-rizi のプロジェクト第1号です。Web版（`/projects/tango-pro/web/`）の正規オリジンはこのドメインで、学習データ（OPFS）もここにあります。bundleの同期先はこのリポジトリで、`website/_headers` の COOP/COEP は必須です。案内ページは `/tango-pro-migration/`。yukiorita 側の同じパスはここへ301リダイレクトします。
 - このリポジトリ内の旧サイト用スクリプト・ドキュメント（`scripts/`、`projects/`、`ARCHITECTURE.md` 等）は移行前の履歴です。現行の個人サイトの一次情報は `oriyu90/yukiorita` と common-rules-document を参照してください。

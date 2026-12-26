@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--i18n:redirect-->
+<script>
+(function(){try{
+var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
+var p=location.pathname,m=p.match(/^\/(en|zh|pt|es|ar|fr|de|ru|ko)(\/|$)/);
+var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
+if(rest.charAt(0)!=='/')rest='/'+rest;
+var saved=null;try{saved=localStorage.getItem('studio-rizi-lang')}catch(e){}
+var want=null;
+if(saved&&L.indexOf(saved)>=0)want=saved;
+else if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
+for(var i=0;i<ls.length;i++){var c=String(ls[i]).toLowerCase().split('-')[0];
+if(L.indexOf(c)>=0){want=c;break}}}
+if(want&&want!==cur){
+location.replace((want==='ja'?'':'/'+want)+rest+location.search+location.hash)}
+}catch(e){}})();
+</script>
+<!--/i18n:redirect-->
+<title>studio-rizi</title>
+<meta name="description" content="studio RIZI es un proyecto de desarrollo que crea diversos productos y también se dedica a la investigación en modelos de IA y tecnología.">
+<link rel="canonical" href="https://studio-rizi.pages.dev/es/">
+<!--i18n:hreflang-->
+<link rel="alternate" hreflang="ja" href="https://studio-rizi.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://studio-rizi.pages.dev/en/">
+<link rel="alternate" hreflang="zh" href="https://studio-rizi.pages.dev/zh/">
+<link rel="alternate" hreflang="pt" href="https://studio-rizi.pages.dev/pt/">
+<link rel="alternate" hreflang="es" href="https://studio-rizi.pages.dev/es/">
+<link rel="alternate" hreflang="ar" href="https://studio-rizi.pages.dev/ar/">
+<link rel="alternate" hreflang="fr" href="https://studio-rizi.pages.dev/fr/">
+<link rel="alternate" hreflang="de" href="https://studio-rizi.pages.dev/de/">
+<link rel="alternate" hreflang="ru" href="https://studio-rizi.pages.dev/ru/">
+<link rel="alternate" hreflang="ko" href="https://studio-rizi.pages.dev/ko/">
+<link rel="alternate" hreflang="x-default" href="https://studio-rizi.pages.dev/">
+<!--/i18n:hreflang-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="studio-rizi">
+<meta property="og:title" content="studio-rizi">
+<meta property="og:description" content="studio RIZI es un proyecto de desarrollo que crea diversos productos y también se dedica a la investigación en modelos de IA y tecnología.">
+<meta property="og:url" content="https://studio-rizi.pages.dev/es/">
+<meta property="og:image" content="https://studio-rizi.pages.dev/static/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de studio-rizi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://studio-rizi.pages.dev/static/img/ogp.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/img/favicon-black.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/static/img/favicon-white.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a class="logo" href="/es/"><span>studio-rizi<span class="dot">.</span></span></a>
+    </div>
+    <nav class="nav" aria-label="Navegación principal">
+        <a href="/es/" aria-current="page">TOP</a>
+        <a href="/es/news/">NEWS</a>
+        <a href="/es/products/">PRODUCT</a>
+    </nav>
+    <div class="side-box">
+      <h2>Enlaces</h2>
+      <ul>
+        <li><a href="https://yukiorita.pages.dev/">yukiorita (portafolio personal)</a></li>
+        <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
+        <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
+        <li><a href="https://huggingface.co/studio-rizi">Hugging Face: studio-rizi</a></li>
+      </ul>
+    </div>
+    <!--i18n:switcher-->
+    <div class="side-box lang-box">
+      <h2>Idioma</h2>
+      <ul class="lang-list">
+        <li><a href="/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/en/" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="/zh/" hreflang="zh" lang="zh" data-lang="zh">中文</a></li>
+        <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li>
+        <li><a href="/es/" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a></li>
+        <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li>
+        <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+      </ul>
+    </div>
+    <!--/i18n:switcher-->
+    <div class="side-foot">© 2026 studio-rizi</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="main">
+    <header class="topbar">
+      <a class="logo" href="/es/"><span>studio-rizi<span class="dot">.</span></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-label="Abrir el menú"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>studio <span class="hl">RIZI</span></h1>
+        <p class="hero-lede">studio RIZI es un proyecto de desarrollo que crea diversos productos y también se dedica a la investigación en modelos de IA y tecnología. Con el desarrollo web y de software como eje, damos forma a nuevas herramientas y conocimientos mediante la experimentación y la implementación continuas.</p>
+        <p class="hero-contact">En studio-rizi, cultivamos conocimientos propios participando en diversos productos TIC, como la creación de sitios web y el desarrollo de aplicaciones, y los aplicamos a crear mejores productos. También aceptamos consultas sobre desarrollo de software por encargo y adopción de IA en empresas, especialmente en entornos de servidores locales. No dude en contactarnos en <a href="mailto:yukiorita0911.official@gmail.com">yukiorita0911.official@gmail.com</a>.</p>
+      </section>
+
+      <div class="section-head"><h2>Noticias</h2><a href="/es/news/">Ver todo →</a></div>
+      <div class="card-grid">
+        <a class="card" href="/es/news/2026-12-27-tango-pro-project-1/">
+          <div class="thumb thumb-b"></div>
+          <div class="meta"><span class="tag">Productos</span><time datetime="2026-12-27">2026.12.27</time></div>
+          <h3>Hemos publicado Tango pro en studio-rizi</h3>
+        </a>
+        <a class="card" href="/es/news/2026-12-27-studio-rizi-launch/">
+          <div class="thumb thumb-a"></div>
+          <div class="meta"><span class="tag">Avisos</span><time datetime="2026-12-27">2026.12.27</time></div>
+          <h3>Hemos publicado el sitio web de studio-rizi</h3>
+        </a>
+        <a class="card" href="/es/news/2026-12-26-site-migration/">
+          <div class="thumb thumb-c"></div>
+          <div class="meta"><span class="tag">Avisos</span><time datetime="2026-12-26">2026.12.26</time></div>
+          <h3>Hemos trasladado el portafolio personal a yukiorita.pages.dev</h3>
+        </a>
+      </div>
+      <section class="developer-note" aria-label="Información del desarrollador">
+        <p>El desarrollador actual es Yuki Orita, que desarrolla diversos programas. Su perfil personal está publicado en <a href="https://yukiorita.pages.dev/">yukiorita.pages.dev</a>.</p>
+      </section>
+      <footer class="footer">
+        <nav aria-label="Navegación del pie de página">
+          <a href="/es/">Inicio</a><a href="/es/news/">Noticias</a><a href="/es/products/">Productos</a>
+        </nav>
+        <span>studio-rizi</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>
