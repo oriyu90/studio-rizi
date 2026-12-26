@@ -1,12 +1,5 @@
-// モバイル用サイドバーの開閉と言語選択の保存
+// モバイル用サイドバーの開閉
 (function () {
-  // 言語切替: 選択を保存し、次回以降の自動誘導より優先する
-  document.querySelectorAll('a[data-lang]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      try { localStorage.setItem('studio-rizi-lang', a.getAttribute('data-lang')); } catch (e) {}
-    });
-  });
-
   var btn = document.querySelector('.menu-btn');
   var scrim = document.querySelector('.scrim');
   if (!btn) return;

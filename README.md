@@ -21,8 +21,8 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 | `/tango-pro-migration/` | Tango pro Web版の案内 | `website/tango-pro-migration/index.html` |
 
 - 共通スタイル: `website/static/css/site.css`（左サイドバー＋カード型一覧、モバイルはハンバーガー）
-- 共通JS: `website/static/js/site.js`（モバイルメニューの開閉と言語選択の保存）
-- 多言語: 日本語（ルート）/ en / zh / pt / es / ar（RTL）/ fr / de / ru / ko。日本語ページが正で、`scripts/i18n/translations/<lang>.json` の置換表から `node scripts/i18n/build.mjs` が `website/<lang>/` 配下を生成する（hreflang・言語切替UI・ブラウザ言語による自動誘導・sitemapも生成）。本文を変更したら `scripts/i18n/strings.json` と各翻訳JSONに文字列を追加して再生成すること。生成物は手編集しない。
+- 共通JS: `website/static/js/site.js`（モバイルメニューの開閉）
+- 多言語: 日本語（ルート）/ en / zh / pt / es / ar（RTL）/ fr / de / ru / ko。日本語ページが正で、`scripts/i18n/translations/<lang>.json` の置換表から `node scripts/i18n/build.mjs` が `website/<lang>/` 配下を生成する（hreflang・ブラウザ言語による自動誘導・sitemapも生成。言語切替UIは置かない）。本文を変更したら `scripts/i18n/strings.json` と各翻訳JSONに文字列を追加して再生成すること。生成物は手編集しない。
 - 画像: `website/static/img/`（`/assets/*` は旧サイトの301対象なので使わない）
 - プロダクト詳細は `/projects/*` が旧サイトの301対象のため `/products/` 配下に置く。`/news/` は既存の `/news.html` 301とは別パスで衝突しない。
 - sitemap: `/sitemap.xml` は yukiorita 側への301を維持しているため、このサイトの sitemap は `website/sitemap-studio-rizi.xml`（robots.txt に両方記載）。

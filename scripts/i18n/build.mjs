@@ -39,20 +39,19 @@ const PAGES = [
 
 const pathFor = (lang, page) => (lang === 'ja' ? `/${page}` : `/${lang}/${page}`);
 
-// ブラウザ言語による自動誘導＋手動選択の優先。
-// - localStorage の選択があれば常にそれを優先（切替UIで保存）
-// - 未選択時は日本語ページでのみ navigator.languages を見て誘導
-// - 遷移先が現在と同じ言語なら何もしない（ループ防止）
+// ブラウザ言語による自動誘導（言語切替UIは置かない）。
+// - 日本語ページでのみ navigator.languages を見て誘導する
+// - 言語版URLを直接開いた場合はその言語のまま表示する（ループ防止）
+// - 旧切替UIが保存した localStorage の選択は無効化する
 const REDIRECT_SCRIPT = `<script>
 (function(){try{
 var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
 var p=location.pathname,m=p.match(/^\\/(en|zh|pt|es|ar|fr|de|ru|ko)(\\/|$)/);
 var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
 if(rest.charAt(0)!=='/')rest='/'+rest;
-var saved=null;try{saved=localStorage.getItem('studio-rizi-lang')}catch(e){}
+try{localStorage.removeItem('studio-rizi-lang')}catch(e){}
 var want=null;
-if(saved&&L.indexOf(saved)>=0)want=saved;
-else if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
+if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
 for(var i=0;i<ls.length;i++){var c=String(ls[i]).toLowerCase().split('-')[0];
 if(L.indexOf(c)>=0){want=c;break}}}
 if(want&&want!==cur){
@@ -68,21 +67,6 @@ function hreflangBlock(page) {
   return `<!--i18n:hreflang-->\n${lines.join('\n')}\n<!--/i18n:hreflang-->`;
 }
 
-function switcherBlock(lang, page, label) {
-  const items = LANGS.map((l) => {
-    const cur = l.code === lang ? ' aria-current="true"' : '';
-    return `<li><a href="${pathFor(l.code, page)}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${cur}>${l.name}</a></li>`;
-  }).join('\n        ');
-  return `<!--i18n:switcher-->
-    <div class="side-box lang-box">
-      <h2>${label}</h2>
-      <ul class="lang-list">
-        ${items}
-      </ul>
-    </div>
-    <!--/i18n:switcher-->`;
-}
-
 function stripI18n(html) {
   return html
     .replace(/<!--i18n:redirect-->[\s\S]*?<!--\/i18n:redirect-->\n?/g, '')
@@ -90,7 +74,7 @@ function stripI18n(html) {
     .replace(/[ \t]*<!--i18n:switcher-->[\s\S]*?<!--\/i18n:switcher-->\n?/g, '');
 }
 
-function inject(html, lang, page, label) {
+function inject(html, lang, page) {
   html = html.replace(
     /(<meta name="viewport"[^>]*>)/,
     `$1\n<!--i18n:redirect-->\n${REDIRECT_SCRIPT}\n<!--/i18n:redirect-->`
@@ -99,29 +83,6 @@ function inject(html, lang, page, label) {
     /(<link rel="canonical"[^>]*>)/,
     `$1\n${hreflangBlock(page)}`
   );
-  if (html.includes('class="side-foot"')) {
-    html = html.replace(
-      /(\s*)<div class="side-foot">/,
-      `\n    ${switcherBlock(lang, page, label)}$1<div class="side-foot">`
-    );
-  } else {
-    // サイドバーのないページ（移行案内）: 本文冒頭に言語リンク行
-    const items = LANGS.map((l) => {
-      const cur = l.code === lang ? ' aria-current="true"' : '';
-      return `<a href="${pathFor(l.code, page)}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${cur}>${l.name}</a>`;
-    }).join(' · ');
-    html = html.replace(
-      /(<main>)/,
-      `$1\n  <!--i18n:switcher--><nav class="lang-row" aria-label="${label}">${items}</nav><!--/i18n:switcher-->`
-    );
-    html = html.replace(
-      '</style>',
-      `  .lang-row{font-size:13px;margin:0 0 2.4rem;color:var(--sub);line-height:2}
-  .lang-row a{font-weight:400;text-decoration:none}
-  .lang-row a[aria-current="true"]{font-weight:800;text-decoration:underline}
-</style>`
-    );
-  }
   return html;
 }
 
@@ -149,8 +110,8 @@ for (const page of PAGES) {
   const srcPath = join(site, page, 'index.html');
   const jaHtml = stripI18n(readFileSync(srcPath, 'utf8'));
 
-  // 日本語ページへ hreflang / 切替UI / 誘導スクリプトを埋め込む
-  writeFileSync(srcPath, inject(jaHtml, 'ja', page, '言語'));
+  // 日本語ページへ hreflang / 誘導スクリプトを埋め込む
+  writeFileSync(srcPath, inject(jaHtml, 'ja', page));
 
   for (const { code, rtl } of LANGS.slice(1)) {
     const dictPath = join(root, 'scripts/i18n/translations', `${code}.json`);
@@ -162,10 +123,10 @@ for (const page of PAGES) {
     for (const k of keys) html = html.split(k).join(dict[k]);
     html = localizeLinks(html, code);
     html = html.replace('<html lang="ja">', `<html lang="${code}"${rtl ? ' dir="rtl"' : ''}>`);
-    html = inject(html, code, page, dict['言語'] || 'Language');
+    html = inject(html, code, page);
 
     // 未翻訳チェック: かな・漢字が残っていないか（中国語版の漢字は除く）
-    const body = stripI18n(html).replace(/<!--[\s\S]*?-->/g, '').replaceAll('你好', ''); // 切替UIの言語名とCSV例の中国語は対象外
+    const body = stripI18n(html).replace(/<!--[\s\S]*?-->/g, '').replaceAll('你好', ''); // CSV例の中国語は対象外
     const kana = body.match(/[ぁ-んァ-ヶ]/g);
     const kanji = code === 'zh' || code === 'ja' ? null : body.match(/[一-鿿]/g);
     if (kana || kanji) {

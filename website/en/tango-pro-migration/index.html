@@ -10,10 +10,9 @@ var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
 var p=location.pathname,m=p.match(/^\/(en|zh|pt|es|ar|fr|de|ru|ko)(\/|$)/);
 var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
 if(rest.charAt(0)!=='/')rest='/'+rest;
-var saved=null;try{saved=localStorage.getItem('studio-rizi-lang')}catch(e){}
+try{localStorage.removeItem('studio-rizi-lang')}catch(e){}
 var want=null;
-if(saved&&L.indexOf(saved)>=0)want=saved;
-else if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
+if(cur==='ja'){var ls=navigator.languages||[navigator.language||''];
 for(var i=0;i<ls.length;i++){var c=String(ls[i]).toLowerCase().split('-')[0];
 if(L.indexOf(c)>=0){want=c;break}}}
 if(want&&want!==cur){
@@ -67,20 +66,10 @@ location.replace((want==='ja'?'':'/'+want)+rest+location.search+location.hash)}
     main { padding: 3rem 1.25rem 4rem; }
     body { font-size: 15.5px; }
   }
-  .lang-row{font-size:13px;margin:0 0 2.4rem;color:var(--sub);line-height:2}
-  .lang-row a{font-weight:400;text-decoration:none}
-  .lang-row a[aria-current="true"]{font-weight:800;text-decoration:underline}
-  .lang-row{font-size:13px;margin:0 0 2.4rem;color:var(--sub);line-height:2}
-  .lang-row a{font-weight:400;text-decoration:none}
-  .lang-row a[aria-current="true"]{font-weight:800;text-decoration:underline}
-  .lang-row{font-size:13px;margin:0 0 2.4rem;color:var(--sub);line-height:2}
-  .lang-row a{font-weight:400;text-decoration:none}
-  .lang-row a[aria-current="true"]{font-weight:800;text-decoration:underline}
 </style>
 </head>
 <body>
 <main>
-  <!--i18n:switcher--><nav class="lang-row" aria-label="Language"><a href="/tango-pro-migration/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <a href="/en/tango-pro-migration/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a> · <a href="/zh/tango-pro-migration/" hreflang="zh" lang="zh" data-lang="zh">中文</a> · <a href="/pt/tango-pro-migration/" hreflang="pt" lang="pt" data-lang="pt">Português</a> · <a href="/es/tango-pro-migration/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/ar/tango-pro-migration/" hreflang="ar" lang="ar" data-lang="ar">العربية</a> · <a href="/fr/tango-pro-migration/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/de/tango-pro-migration/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/ru/tango-pro-migration/" hreflang="ru" lang="ru" data-lang="ru">Русский</a> · <a href="/ko/tango-pro-migration/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav><!--/i18n:switcher-->
   <h1>About the Tango pro web version</h1>
   <p>The canonical location of the Tango pro web version is this domain, and as before, you can use it at <a href="/projects/tango-pro/web/">studio-rizi.pages.dev/projects/tango-pro/web/</a>.</p>
   <p>Study data is stored in your browser (per domain), but because the web version hasn't moved, <strong>no data migration procedure is needed</strong>. Your bookmarks and home-screen shortcuts can stay as they are.</p>

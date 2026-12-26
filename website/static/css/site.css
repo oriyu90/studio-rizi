@@ -264,12 +264,6 @@ h1.page-title{font-size:clamp(42px,5.5vw,76px);font-weight:800;
 .feature-list span{color:var(--sub);font-size:15px;line-height:1.9}
 .link-row{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 1.6em}
 
-/* ---------- language switcher / i18n ---------- */
-.lang-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
-.lang-list a{font-weight:400;color:var(--sub)}
-.lang-list a[aria-current="true"]{font-weight:800;color:var(--ink);
-  text-decoration:underline;text-underline-offset:3px}
-
 /* ---------- RTL (Arabic) ---------- */
 [dir="rtl"] .sidebar{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--line-soft)}
 [dir="rtl"] .main{margin-left:0;margin-right:var(--sidebar-w)}
