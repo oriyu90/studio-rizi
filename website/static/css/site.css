@@ -31,7 +31,6 @@ img{max-width:100%;display:block}
 .logo-sub{font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--sub);margin-top:8px;text-transform:uppercase}
 .nav{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
 .nav a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line-soft);font-weight:700;font-size:14px;letter-spacing:.04em;transition:padding-left .18s ease}
-.nav a .en{font-size:9px;font-weight:700;letter-spacing:.22em;color:var(--sub)}
 .nav a:hover{padding-left:8px}
 .nav a[aria-current="page"]{padding-left:8px}
 .nav a[aria-current="page"]::before{content:"●";font-size:8px;margin-right:2px}
@@ -169,3 +168,17 @@ h1.page-title{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.03
 .sidebar::-webkit-scrollbar-track{background:transparent}
 .sidebar::-webkit-scrollbar-thumb{background:var(--line-soft);border-radius:999px}
 .sidebar:hover::-webkit-scrollbar-thumb{background:var(--sub)}
+
+/* sidebar readability: always visible and legible at any width/scroll/theme */
+.sidebar{height:100dvh;overscroll-behavior:contain}
+.nav a{font-size:16px;letter-spacing:.08em;padding:16px 2px;line-height:1.4}
+.side-box{font-size:14px;line-height:1.7}
+.side-box ul{gap:12px}
+.side-box a{display:inline-block;padding:2px 0}
+.logo{font-size:22px}
+@media (max-width:900px){
+  .sidebar{padding:36px 28px;gap:36px}
+  .nav a{font-size:18px;padding:18px 2px}
+  .menu-btn{min-height:44px;padding:10px 20px}
+  .topbar{min-height:64px}
+}
