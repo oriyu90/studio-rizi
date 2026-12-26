@@ -1,0 +1,81 @@
+<!--
+  ニュース記事テンプレート
+  使い方:
+  1. website/news/YYYY-MM-DD-slug/index.html としてコピーする
+  2. 【要置換】の箇所をすべて置き換える（title / description / canonical / og / 日付 / カテゴリ / 本文）
+  3. website/news/index.html と website/index.html のカード一覧にカードを追加する（新しい順）
+  4. website/sitemap-studio-rizi.xml にURLを追加する
+  カードのサムネイルは thumb-a / thumb-b / thumb-c のグラデーション＋文字が基本。
+  画像を使う場合は website/static/img/ に置く（/assets/ は旧サイト301対象なので使わない）。
+-->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【要置換: 記事タイトル】 | studio-rizi</title>
+<meta name="description" content="【要置換: 記事の要約（120字程度）】">
+<link rel="canonical" href="https://studio-rizi.pages.dev/news/【要置換: YYYY-MM-DD-slug】/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="studio-rizi">
+<meta property="og:title" content="【要置換: 記事タイトル】 | studio-rizi">
+<meta property="og:description" content="【要置換: 記事の要約】">
+<meta property="og:url" content="https://studio-rizi.pages.dev/news/【要置換: YYYY-MM-DD-slug】/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a class="logo" href="/">studio-rizi<span class="dot">.</span></a>
+      <div class="logo-sub">IT / WEB DEVELOPMENT — HIROSHIMA</div>
+    </div>
+    <nav class="nav" aria-label="メインナビゲーション">
+        <a href="/">ホーム<span class="en">HOME</span></a>
+        <a href="/news/" aria-current="page">ニュース<span class="en">NEWS</span></a>
+        <a href="/products/">プロダクト<span class="en">PRODUCTS</span></a>
+        <a href="/about/">studio-riziについて<span class="en">ABOUT</span></a>
+    </nav>
+    <div class="side-box">
+      <h2>プロダクト</h2>
+      <ul>
+        <li><a href="/products/tango-pro/">Tango pro</a> <span class="tag">第1号</span></li>
+      </ul>
+    </div>
+    <div class="side-box">
+      <h2>リンク</h2>
+      <ul>
+        <li><a href="https://yukiorita.pages.dev/">yukiorita（個人ポートフォリオ）</a></li>
+        <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
+        <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
+      </ul>
+    </div>
+    <div class="side-foot">© 2026 studio-rizi</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="main">
+    <header class="topbar">
+      <a class="logo" href="/">studio-rizi<span class="dot">.</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-label="メニューを開く">メニュー</button>
+    </header>
+    <main class="wrap">
+      <article class="article">
+        <div class="meta"><span class="tag">【要置換: カテゴリ】</span><time datetime="【要置換: YYYY-MM-DD】">【要置換: YYYY.MM.DD】</time></div>
+        <h1>【要置換: 記事タイトル】</h1>
+<p>【要置換: 本文】</p>
+        <a class="back-link" href="/news/">← ニュース一覧へ戻る</a>
+      </article>
+      <footer class="footer">
+        <nav aria-label="フッターナビゲーション">
+          <a href="/">ホーム</a><a href="/news/">ニュース</a><a href="/products/">プロダクト</a><a href="/about/">studio-riziについて</a>
+        </nav>
+        <span>studio-rizi（スタジオリジ）— IT・ウェブ開発 / 広島</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>

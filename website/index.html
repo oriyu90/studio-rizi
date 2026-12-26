@@ -3,64 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>studio-rizi — IT・ウェブ開発</title>
-<meta name="description" content="studio-rizi（スタジオリジ）は IT・ウェブ開発の個人事業の屋号です。このサイトではプロダクトの紹介と独自記事を配信します。プロジェクト第1号は単語帳アプリ Tango pro。">
+<title>studio-rizi — IT・ウェブ開発 / プロダクトと独自記事</title>
+<meta name="description" content="studio-rizi（スタジオリジ）はIT・ウェブ開発の個人事業の屋号です。認めたプロダクトの紹介と独自記事を配信します。プロジェクト第1号は単語帳アプリTango pro。">
 <link rel="canonical" href="https://studio-rizi.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="studio-rizi">
+<meta property="og:title" content="studio-rizi — IT・ウェブ開発 / プロダクトと独自記事">
+<meta property="og:description" content="studio-rizi（スタジオリジ）はIT・ウェブ開発の個人事業の屋号です。認めたプロダクトの紹介と独自記事を配信します。プロジェクト第1号は単語帳アプリTango pro。">
+<meta property="og:url" content="https://studio-rizi.pages.dev/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; line-height: 1.7; }
-  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem; }
-  h1 { font-size: 2.4rem; letter-spacing: .02em; margin: 0 0 .5rem; }
-  .tag { opacity: .75; margin-top: 0; }
-  section { margin-top: 2.5rem; }
-  a { color: inherit; }
-  .note { border: 1px solid currentColor; border-radius: .75rem; padding: 1rem 1.25rem; opacity: .9; }
-  .project { border: 1px solid currentColor; border-radius: .75rem; padding: 1rem 1.25rem; }
-  .project h3 { margin-top: 0; }
-</style>
+<link rel="stylesheet" href="/static/css/site.css">
 </head>
 <body>
-<main>
-  <h1>studio-rizi</h1>
-  <p class="tag">IT・ウェブ開発 / 広島</p>
-
-  <section>
-    <h2>About</h2>
-    <p>studio-rizi（スタジオリジ）は、ウェブ開発・ソフトウェア開発の受託を中心に活動する個人事業の屋号です。このサイトは屋号のホームページとして、プロダクトの紹介と独自記事の配信を行います。</p>
-    <p>個人開発のポートフォリオは <a href="https://yukiorita.pages.dev/">yukiorita.pages.dev</a> に置き、ここ studio-rizi には、認めたプロダクトだけを掲載していきます。</p>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <article class="project">
-      <h3>Tango pro <small>— プロジェクト第1号</small></h3>
-      <p>手元のCSVが続けられる単語帳になるアプリ。Web / Android / macOS 対応で、学習記録は端末の中に保存されます。Web版はこのサイトで提供しています。</p>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <a class="logo" href="/">studio-rizi<span class="dot">.</span></a>
+      <div class="logo-sub">IT / WEB DEVELOPMENT — HIROSHIMA</div>
+    </div>
+    <nav class="nav" aria-label="メインナビゲーション">
+        <a href="/" aria-current="page">ホーム<span class="en">HOME</span></a>
+        <a href="/news/">ニュース<span class="en">NEWS</span></a>
+        <a href="/products/">プロダクト<span class="en">PRODUCTS</span></a>
+        <a href="/about/">studio-riziについて<span class="en">ABOUT</span></a>
+    </nav>
+    <div class="side-box">
+      <h2>プロダクト</h2>
       <ul>
-        <li><a href="/projects/tango-pro/web/">Tango pro Web版を開く</a></li>
-        <li><a href="https://yukiorita.pages.dev/projects/tango-pro/">紹介ページ・ダウンロード（yukiorita）</a></li>
+        <li><a href="/products/tango-pro/">Tango pro</a> <span class="tag">第1号</span></li>
       </ul>
-    </article>
-  </section>
+    </div>
+    <div class="side-box">
+      <h2>リンク</h2>
+      <ul>
+        <li><a href="https://yukiorita.pages.dev/">yukiorita（個人ポートフォリオ）</a></li>
+        <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
+        <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
+      </ul>
+    </div>
+    <div class="side-foot">© 2026 studio-rizi</div>
+  </aside>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="main">
+    <header class="topbar">
+      <a class="logo" href="/">studio-rizi<span class="dot">.</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-label="メニューを開く">メニュー</button>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="kicker">studio-rizi — 屋号のホームページ</p>
+        <h1>認めたプロダクトと、<br><span class="hl">独自記事</span>を届ける場所。</h1>
+        <p>studio-rizi（スタジオリジ）は、ウェブ開発・ソフトウェア開発の受託を中心に活動する個人事業の屋号です。個人開発はyukiorita側に置き、ここには認めたプロダクトだけを掲載します。</p>
+        <div class="btn-row">
+          <a class="btn primary" href="/products/">プロダクトを見る</a>
+          <a class="btn ghost" href="/news/">ニュースを読む</a>
+        </div>
+      </section>
 
-  <section>
-    <h2>Articles</h2>
-    <p>独自記事は準備中です。</p>
-  </section>
+      <div class="section-head"><h2>プロダクト</h2><a href="/products/">すべて見る →</a></div>
+      <article class="feature">
+        <div class="visual"><img src="/static/img/tango-pro-icon.png" alt="Tango proのアプリアイコン" width="512" height="512"></div>
+        <div class="body">
+          <div class="meta"><span class="tag">プロジェクト第1号</span><span>Web / Android / macOS</span></div>
+          <h3>Tango pro</h3>
+          <p>手元のCSVが、続けられる単語帳になる。4択・タイピング・読み上げで学べて、登録なし、学習記録は端末の中に保存されます。Web版はこのサイトで提供しています。</p>
+          <div class="btn-row">
+            <a class="btn accent" href="/projects/tango-pro/web/">Web版を開く</a>
+            <a class="btn ghost" href="/products/tango-pro/">詳しく見る</a>
+          </div>
+        </div>
+      </article>
 
-  <section class="note">
-    <h2>個人サイト移行のお知らせ</h2>
-    <p>これまでこのドメインで公開していた個人のポートフォリオとプロジェクト紹介は、<a href="https://yukiorita.pages.dev/">yukiorita.pages.dev</a> へ移行しました。旧URL（<code>/projects/…</code> など）へアクセスすると、新しいサイトの同じページへ自動で転送されます（Tango pro Web版を除く）。</p>
-  </section>
+      <div class="section-head"><h2>ニュース</h2><a href="/news/">すべて見る →</a></div>
+      <div class="card-grid">
+        <a class="card" href="/news/2026-12-27-tango-pro-project-1/">
+          <div class="thumb thumb-b"><span>Tango pro</span></div>
+          <div class="meta"><span class="tag">プロダクト</span><time datetime="2026-12-27">2026.12.27</time></div>
+          <h3>Tango proがstudio-riziのプロジェクト第1号になりました</h3>
+          <p>単語帳アプリTango proを、studio-riziのプロジェクト第1号として掲載します。Web版はこれまでどおりこのサイトで提供し、学習データもそのまま引き継がれます。</p>
+        </a>
+        <a class="card" href="/news/2026-12-27-studio-rizi-launch/">
+          <div class="thumb thumb-a"><span>studio-rizi 始動</span></div>
+          <div class="meta"><span class="tag">お知らせ</span><time datetime="2026-12-27">2026.12.27</time></div>
+          <h3>studio-riziのホームページを公開しました</h3>
+          <p>屋号studio-rizi（スタジオリジ）のホームページを公開しました。プロダクトの紹介と独自記事の配信を行います。個人開発のポートフォリオはyukiorita側に置きます。</p>
+        </a>
+        <a class="card" href="/news/2026-12-26-site-migration/">
+          <div class="thumb thumb-c"><span>サイト移行のお知らせ</span></div>
+          <div class="meta"><span class="tag">お知らせ</span><time datetime="2026-12-26">2026.12.26</time></div>
+          <h3>個人ポートフォリオをyukiorita.pages.devへ移行しました</h3>
+          <p>これまでこのドメインで公開していた個人ポートフォリオとプロジェクト紹介を、yukiorita.pages.devへ移行しました。旧URLは自動で転送されます。Tango pro Web版はこのサイトに残ります。</p>
+        </a>
+      </div>
 
-  <section>
-    <h2>Links</h2>
-    <ul>
-      <li><a href="https://yukiorita.pages.dev/">yukiorita — 個人ポートフォリオ / プロジェクト紹介</a></li>
-      <li><a href="https://x.com/studioRIZI">X: @studioRIZI</a></li>
-      <li><a href="https://github.com/oriyu90">GitHub: oriyu90</a></li>
-    </ul>
-  </section>
-</main>
+      <div class="section-head"><h2>studio-riziについて</h2><a href="/about/">詳しく →</a></div>
+      <p class="lede">IT・ウェブ開発 / 広島。受託開発を中心に、認めたプロダクトの紹介と独自記事の配信を行います。個人開発のポートフォリオは <a href="https://yukiorita.pages.dev/" style="text-decoration:underline;text-underline-offset:3px;font-weight:700">yukiorita.pages.dev</a> へ。</p>
+      <footer class="footer">
+        <nav aria-label="フッターナビゲーション">
+          <a href="/">ホーム</a><a href="/news/">ニュース</a><a href="/products/">プロダクト</a><a href="/about/">studio-riziについて</a>
+        </nav>
+        <span>studio-rizi（スタジオリジ）— IT・ウェブ開発 / 広島</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/js/site.js" defer></script>
 </body>
 </html>

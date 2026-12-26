@@ -6,6 +6,37 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 - 公開対象: `website/`
 - ホスティング: Cloudflare Pages（`main` への push で自動デプロイ）
 
+## サイト構成（2026-12-27 骨組み構築）
+
+フレームワークなしの静的HTML/CSS/JS。ビルド不要で、`website/` のファイルがそのまま公開されます。
+
+| URL | 内容 | ファイル |
+|---|---|---|
+| `/` | トップ（屋号紹介・プロダクト・最新ニュース） | `website/index.html` |
+| `/news/` | ニュース一覧（記事カード） | `website/news/index.html` |
+| `/news/YYYY-MM-DD-slug/` | 記事詳細 | `website/news/YYYY-MM-DD-slug/index.html` |
+| `/products/` | プロダクト一覧（カード） | `website/products/index.html` |
+| `/products/tango-pro/` | Tango pro 詳細（概要・Web版・DL） | `website/products/tango-pro/index.html` |
+| `/about/` | studio-riziについて | `website/about/index.html` |
+| `/tango-pro-migration/` | Tango pro Web版の案内 | `website/tango-pro-migration/index.html` |
+
+- 共通スタイル: `website/static/css/site.css`（左サイドバー＋カード型一覧、モバイルはハンバーガー）
+- 共通JS: `website/static/js/site.js`（モバイルメニューの開閉のみ）
+- 画像: `website/static/img/`（`/assets/*` は旧サイトの301対象なので使わない）
+- プロダクト詳細は `/projects/*` が旧サイトの301対象のため `/products/` 配下に置く。`/news/` は既存の `/news.html` 301とは別パスで衝突しない。
+- sitemap: `/sitemap.xml` は yukiorita 側への301を維持しているため、このサイトの sitemap は `website/sitemap-studio-rizi.xml`（robots.txt に両方記載）。
+
+### 記事の追加手順
+
+1. `docs/article-template.html` を `website/news/YYYY-MM-DD-slug/index.html` にコピーし、【要置換】をすべて置き換えて本文を書く。
+2. `website/news/index.html` と `website/index.html` のカード一覧の先頭にカードを追加する（サムネイルは `thumb-a`/`thumb-b`/`thumb-c` のグラデーション＋文字が基本）。
+3. `website/sitemap-studio-rizi.xml` に記事URLを追加する。
+4. `main` へ push すると自動デプロイされる。
+
+### プロダクトの追加手順
+
+オーナーが認めたものだけを掲載する。`website/products/<slug>/index.html` を作り（Tango pro のページが雛形）、`website/products/index.html` にカードを追加し、サイドバーの「プロダクト」欄と sitemap にも追加する。
+
 ## 個人サイト移行（2026-12-26）
 
 以前このドメインで公開していた個人ポートフォリオとプロジェクト紹介サイトは、[yukiorita.pages.dev](https://yukiorita.pages.dev/)（リポジトリ: `oriyu90/yukiorita`）へ移行しました。

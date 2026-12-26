@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://yukiorita.pages.dev/sitemap.xml
+Sitemap: https://studio-rizi.pages.dev/sitemap-studio-rizi.xml
