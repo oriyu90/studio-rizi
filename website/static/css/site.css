@@ -209,3 +209,16 @@ h1.page-title{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.03
   .sidebar{width:88vw;padding:92px 28px 36px}
   .nav a{font-size:25px}
 }
+
+/* footer width + nav selection: no text shift, tidy alignment */
+.nav a{transition:color .18s ease,opacity .18s ease}
+.nav a:hover{padding-left:2px;opacity:.65}
+.nav a[aria-current="page"]{padding-left:2px}
+.nav a[aria-current="page"]::before{content:none}
+.nav a{padding-left:14px}.nav a:hover{padding-left:14px}.nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--ink);padding-left:14px}
+.footer{justify-content:flex-start;gap:14px 48px;max-width:100%}
+.footer nav{gap:8px 28px}
+@media (max-width:900px){
+  .nav a{padding-left:16px}.nav a:hover{padding-left:16px}.nav a[aria-current="page"]{padding-left:16px}
+  .footer{gap:12px 32px}
+}
