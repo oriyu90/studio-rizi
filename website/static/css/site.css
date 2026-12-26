@@ -182,3 +182,30 @@ h1.page-title{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.03
   .menu-btn{min-height:44px;padding:10px 20px}
   .topbar{min-height:64px}
 }
+
+/* mobile GUI: kizi-like drawer feel (large items, icon toggle, soft backdrop) */
+@media (max-width:900px){
+  .topbar{z-index:50}
+  .menu-btn{border:0;background:transparent;width:48px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+  .menu-icon{position:relative;width:24px;height:17px;display:block}
+  .menu-icon>span{position:absolute;left:0;width:100%;height:2px;border-radius:99px;background:currentColor;transition:top .2s ease,transform .2s ease,opacity .15s ease}
+  .menu-icon>span:nth-child(1){top:0}
+  .menu-icon>span:nth-child(2){top:7.5px}
+  .menu-icon>span:nth-child(3){top:15px}
+  body.nav-open .menu-icon>span:nth-child(1){top:7.5px;transform:rotate(45deg)}
+  body.nav-open .menu-icon>span:nth-child(2){opacity:0}
+  body.nav-open .menu-icon>span:nth-child(3){top:7.5px;transform:rotate(-45deg)}
+  .sidebar{width:min(340px,88vw);padding:96px 32px 40px;gap:40px;transition:transform .32s cubic-bezier(.22,.8,.24,1);box-shadow:0 0 60px rgba(0,0,0,.18)}
+  .nav{border-top:0}
+  .nav a{font-size:27px;font-weight:700;letter-spacing:.06em;padding:16px 2px;border-bottom:0;line-height:1.35}
+  .nav a[aria-current="page"]{padding-left:2px}
+  .side-box{font-size:15px}
+  .side-box ul{gap:14px}
+  .side-box a{padding:4px 0}
+  .scrim{background:rgba(8,9,7,.18);backdrop-filter:blur(2px)}
+  body.nav-open{overflow:hidden}
+}
+@media (max-width:560px){
+  .sidebar{width:88vw;padding:92px 28px 36px}
+  .nav a{font-size:25px}
+}
