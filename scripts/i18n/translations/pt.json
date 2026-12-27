@@ -82,7 +82,6 @@
   "単語帳ごとに進捗を積み上げ、周回で定着を確認できます。": "Acumule progresso conjunto a conjunto e verifique a retenção por meio de rodadas repetidas.",
   "主な機能": "Principais recursos",
   "標準搭載の単語帳": "Conjuntos integrados",
-  "中国語基本単語、Lv.1〜Lv.8の英単語・英熟語、Lv.1〜Lv.3のフランス語基本単語、あわせて20冊を搭載。自分のCSVも追加できます。": "Inclui 20 conjuntos no total: vocabulário básico de chinês, palavras e expressões em inglês de Lv.1 a Lv.8 e vocabulário básico de francês de Lv.1 a Lv.3. Você também pode adicionar seus próprios arquivos CSV.",
   "4択とタイピング": "Questões de quatro alternativas e digitação",
   "出題方向、タグ、範囲、問題数を単語帳ごとに設定・保存できます。英語・中国語・フランス語・ポルトガル語の読み上げに対応しています。": "Você pode configurar e salvar a direção das questões, tags, intervalo e número de questões para cada conjunto. A síntese de voz é compatível com inglês, chinês, francês e português.",
   "文字サイズの調整": "Ajuste do tamanho do texto",
@@ -138,5 +137,6 @@
   "一時的に ": "Se você começou a estudar temporariamente em ",
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", essa página passará a redirecionar automaticamente para cá. Se você tiver um arquivo ZIP / CSV de registros de estudo já exportado, poderá importá-lo pela tela de configurações da versão web daqui.",
   "→ Tango pro Web版を開く": "→ Abrir a versão web do Tango pro",
-  "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Página de apresentação e downloads do Tango pro (yukiorita)"
+  "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Página de apresentação e downloads do Tango pro (yukiorita)",
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、あわせて20冊を搭載。自分のCSVも追加できます。": "Inclui 20 conjuntos no total: vocabulário introdutório de chinês, palavras e expressões em inglês de Lv.1 a Lv.8 e vocabulário de francês introdutório, iniciante e intermediário. Você também pode adicionar seus próprios arquivos CSV."
 }

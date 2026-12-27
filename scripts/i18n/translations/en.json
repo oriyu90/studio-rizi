@@ -82,7 +82,6 @@
   "単語帳ごとに進捗を積み上げ、周回で定着を確認できます。": "Build up progress deck by deck and check retention through repeated rounds.",
   "主な機能": "Key features",
   "標準搭載の単語帳": "Built-in decks",
-  "中国語基本単語、Lv.1〜Lv.8の英単語・英熟語、Lv.1〜Lv.3のフランス語基本単語、あわせて20冊を搭載。自分のCSVも追加できます。": "Includes 20 decks in total: basic Chinese vocabulary, English words and idioms from Lv.1 to Lv.8, and basic French vocabulary from Lv.1 to Lv.3. You can also add your own CSV files.",
   "4択とタイピング": "Four-choice questions and typing",
   "出題方向、タグ、範囲、問題数を単語帳ごとに設定・保存できます。英語・中国語・フランス語・ポルトガル語の読み上げに対応しています。": "You can configure and save the question direction, tags, range, and number of questions for each deck. Text-to-speech is supported for English, Chinese, French, and Portuguese.",
   "文字サイズの調整": "Adjustable text size",
@@ -138,5 +137,6 @@
   "一時的に ": "If you temporarily started studying at ",
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", that page will now redirect here automatically. If you have an exported study-record ZIP / CSV file, you can import it from the settings screen of the web version here.",
   "→ Tango pro Web版を開く": "→ Open the Tango pro web version",
-  "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Tango pro introduction page and downloads (yukiorita)"
+  "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Tango pro introduction page and downloads (yukiorita)",
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、あわせて20冊を搭載。自分のCSVも追加できます。": "Includes 20 decks in total: introductory Chinese vocabulary, English words and idioms from Lv.1 to Lv.8, and French vocabulary at introductory, beginner, and intermediate levels. You can also add your own CSV files."
 }
