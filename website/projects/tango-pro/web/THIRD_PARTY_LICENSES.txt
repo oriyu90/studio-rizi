@@ -53,7 +53,7 @@ Tango pro Web third-party license notices
 	usage of those methods to remove the "await".
 	*/
 
-===== 955.js.LICENSE.txt =====
+===== 485.js.LICENSE.txt =====
 /* @preserve
 **
 ** LICENSE for the sqlite3 WebAssembly/JavaScript APIs.
