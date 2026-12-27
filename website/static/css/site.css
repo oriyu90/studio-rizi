@@ -3,6 +3,7 @@
    素材・ロゴ・文章はすべて自前。
    白＋黒モノクローム / 直角・罫線 / 余白は8pxリズムで統一。 */
 :root{
+  color-scheme: light dark;
   --ink:#0a0a0a; --sub:#5c5c5c; --line:#0a0a0a; --line-soft:#e3e3e3;
   --bg:#ffffff; --panel:#f4f4f4;
   --sidebar-w:272px; --max:1200px;
