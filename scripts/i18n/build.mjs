@@ -43,8 +43,13 @@ const pathFor = (lang, page) => (lang === 'ja' ? `/${page}` : `/${lang}/${page}`
 // - 日本語ページでのみ navigator.languages を見て誘導する
 // - 言語版URLを直接開いた場合はその言語のまま表示する（ループ防止）
 // - 旧切替UIが保存した localStorage の選択は無効化する
+// - クローラーは誘導しない。Googlebot等はAccept-Languageを送らず、
+//   JSレンダリング時の navigator.languages で日本語版から他言語版へ
+//   飛ばされると、日本語版が正しくインデックスされない恐れがあるため。
+//   各言語版の発見は hreflang 宣言と sitemap で担保する。
 const REDIRECT_SCRIPT = `<script>
 (function(){try{
+if(/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|bingpreview/i.test(navigator.userAgent||''))return;
 var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
 var p=location.pathname,m=p.match(/^\\/(en|zh|pt|es|ar|fr|de|ru|ko)(\\/|$)/);
 var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
@@ -140,11 +145,18 @@ for (const page of PAGES) {
 }
 
 // sitemap（hreflang付き）
-const urls = PAGES.map((page) => {
+// Google推奨形式: 各言語版を個別の <url> として列挙し、それぞれに
+// 全言語版＋x-default の alternate を付ける（日本語版だけを <loc> に
+// すると他言語版が sitemap 上のURLとして扱われない）。
+const urls = PAGES.flatMap((page) => {
   const alts = LANGS.map(
     (l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${pathFor(l.code, page)}"/>`
-  ).join('\n');
-  return `  <url>\n    <loc>${ORIGIN}${pathFor('ja', page)}</loc>\n${alts}\n  </url>`;
+  );
+  alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor('ja', page)}"/>`);
+  const altBlock = alts.join('\n');
+  return LANGS.map(
+    (l) => `  <url>\n    <loc>${ORIGIN}${pathFor(l.code, page)}</loc>\n${altBlock}\n  </url>`
+  );
 }).join('\n');
 writeFileSync(join(site, 'sitemap-studio-rizi.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);

@@ -6,6 +6,7 @@
 <!--i18n:redirect-->
 <script>
 (function(){try{
+if(/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|bingpreview/i.test(navigator.userAgent||''))return;
 var L=['ja','en','zh','pt','es','ar','fr','de','ru','ko'];
 var p=location.pathname,m=p.match(/^\/(en|zh|pt|es|ar|fr|de|ru|ko)(\/|$)/);
 var cur=m?m[1]:'ja',rest=m?p.slice(m[1].length+1):p;
