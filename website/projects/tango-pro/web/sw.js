@@ -1,6 +1,6 @@
 // The staging script replaces this token with a content-derived build ID so a
 // new worker is installed whenever any published app asset changes.
-const CACHE = "tango-pro-web-f60d668f9a94ce35";
+const CACHE = "tango-pro-web-ac64c6f8502c9438";
 const BASE = "/projects/tango-pro/web/";
 const APP_SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.webmanifest`, `${BASE}browser-bridge.js`];
 
