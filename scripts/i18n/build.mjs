@@ -72,10 +72,38 @@ function hreflangBlock(page) {
   return `<!--i18n:hreflang-->\n${lines.join('\n')}\n<!--/i18n:hreflang-->`;
 }
 
+// SNS表示（OGP / Twitter Card）と検索向けメタの補完。
+// og:locale（＋alternate）、twitter:title / twitter:description、
+// robots メタを、各ページの og:title / og:description から生成して
+// 全ページ・全言語にそろえる（手書き漏れ防止）。
+const LOCALES = {
+  ja: 'ja_JP', en: 'en_US', zh: 'zh_CN', pt: 'pt_BR', es: 'es_ES',
+  ar: 'ar_AR', fr: 'fr_FR', de: 'de_DE', ru: 'ru_RU', ko: 'ko_KR',
+};
+
+function socialBlock(html, lang) {
+  const get = (prop) => {
+    const m = html.match(new RegExp(`<meta property="${prop}" content="([^"]*)">`));
+    return m ? m[1] : '';
+  };
+  const title = get('og:title');
+  const desc = get('og:description');
+  const lines = [
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
+    `<meta property="og:locale" content="${LOCALES[lang]}">`,
+    ...LANGS.filter((l) => l.code !== lang)
+      .map((l) => `<meta property="og:locale:alternate" content="${LOCALES[l.code]}">`),
+  ];
+  if (title) lines.push(`<meta name="twitter:title" content="${title}">`);
+  if (desc) lines.push(`<meta name="twitter:description" content="${desc}">`);
+  return `<!--i18n:social-->\n${lines.join('\n')}\n<!--/i18n:social-->`;
+}
+
 function stripI18n(html) {
   return html
     .replace(/<!--i18n:redirect-->[\s\S]*?<!--\/i18n:redirect-->\n?/g, '')
     .replace(/<!--i18n:hreflang-->[\s\S]*?<!--\/i18n:hreflang-->\n?/g, '')
+    .replace(/<!--i18n:social-->[\s\S]*?<!--\/i18n:social-->\n?/g, '')
     .replace(/[ \t]*<!--i18n:switcher-->[\s\S]*?<!--\/i18n:switcher-->\n?/g, '');
 }
 
@@ -88,6 +116,12 @@ function inject(html, lang, page) {
     /(<link rel="canonical"[^>]*>)/,
     `$1\n${hreflangBlock(page)}`
   );
+  html = html.replace(
+    /(<!--\/i18n:hreflang-->)/,
+    `$1\n${socialBlock(html, lang)}`
+  );
+  // 構造化データの言語をページ言語に合わせる
+  html = html.replaceAll('"inLanguage": "ja"', `"inLanguage": "${lang}"`);
   return html;
 }
 
@@ -131,7 +165,9 @@ for (const page of PAGES) {
     html = inject(html, code, page);
 
     // 未翻訳チェック: かな・漢字が残っていないか（中国語版の漢字は除く）
-    const body = stripI18n(html).replace(/<!--[\s\S]*?-->/g, '').replaceAll('你好', ''); // CSV例の中国語は対象外
+    const body = stripI18n(html).replace(/<!--[\s\S]*?-->/g, '').replaceAll('你好', '')
+      .replaceAll('スタジオリジ', '').replaceAll('折田悠希', '');
+    // CSV例の中国語と構造化データの固有名詞（alternateName・開発者名）は対象外
     const kana = body.match(/[ぁ-んァ-ヶ]/g);
     const kanji = code === 'zh' || code === 'ja' ? null : body.match(/[一-鿿]/g);
     if (kana || kanji) {
