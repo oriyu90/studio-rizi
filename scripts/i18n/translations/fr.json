@@ -101,7 +101,6 @@
   "你好,こんにちは,あいさつ,nǐ hǎo": "你好,bonjour,salutation,nǐ hǎo",
   "最新版はv2.1.0です。GPL-3.0で公開している無料のオープンソースアプリで、配布ファイルとSHA-256チェックサムは": "La dernière version est v2.1.0. Il s’agit d’une application gratuite et open source publiée sous GPL-3.0 ; les fichiers de distribution et les sommes de contrôle SHA-256 peuvent être consultés sur ",
   "で確認できます。": ".",
-  "インストール不要で、ブラウザからすぐに使えます。学習データはこの端末のブラウザ内に保存されます。": "Aucune installation n’est nécessaire et elle peut être utilisée immédiatement depuis le navigateur. Les données d’apprentissage sont enregistrées dans le navigateur de cet appareil.",
   "署名済みAPK（v2.1.0、versionCode 7）。既公開版と互換の証明書で署名しています。": "APK signé (v2.1.0, versionCode 7). Il est signé avec un certificat compatible avec les versions déjà publiées.",
   "APKを入手": "Obtenir l’APK",
   "Apple Silicon／Intel対応のuniversal DMG（macOS 13以降）。ad-hoc署名・未Notarizeです。": "DMG universel compatible avec Apple Silicon et Intel (macOS 13 ou ultérieur). Signature ad-hoc et non notarisé.",
@@ -138,5 +137,6 @@
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", cette page sera désormais automatiquement redirigée ici. Si vous disposez d’un fichier ZIP / CSV de relevés d’apprentissage déjà exporté, vous pouvez l’importer depuis l’écran des réglages de cette version web.",
   "→ Tango pro Web版を開く": "→ Ouvrir la version web de Tango pro",
   "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Page de présentation et téléchargements de Tango pro (yukiorita)",
-  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Il comprend 23 jeux au total : le vocabulaire chinois d'introduction, des mots et expressions anglais de Lv.1 à Lv.8 le vocabulaire français d'introduction, débutant et intermédiaire et le vocabulaire portugais d'introduction, débutant et intermédiaire. Vous pouvez également ajouter votre propre CSV."
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Il comprend 23 jeux au total : le vocabulaire chinois d'introduction, des mots et expressions anglais de Lv.1 à Lv.8 le vocabulaire français d'introduction, débutant et intermédiaire et le vocabulaire portugais d'introduction, débutant et intermédiaire. Vous pouvez également ajouter votre propre CSV.",
+  "インストール不要で、ブラウザからすぐに使えます。Web版の設定からアプリとしてインストールもできます（対応ブラウザのみ。Safariは共有メニューの「ホーム画面に追加」）。学習データはこの端末のブラウザ内に保存されます。": "Aucune installation n’est nécessaire et elle peut être utilisée immédiatement depuis le navigateur. Elle peut aussi s’installer comme application depuis les réglages de la version Web (navigateurs compatibles uniquement ; dans Safari, « Sur l’écran d’accueil » dans le menu de partage). Les données d’apprentissage sont enregistrées dans le navigateur de cet appareil."
 }

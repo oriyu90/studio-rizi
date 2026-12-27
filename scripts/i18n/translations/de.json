@@ -101,7 +101,6 @@
   "你好,こんにちは,あいさつ,nǐ hǎo": "你好,Hallo,Begrüßung,nǐ hǎo",
   "最新版はv2.1.0です。GPL-3.0で公開している無料のオープンソースアプリで、配布ファイルとSHA-256チェックサムは": "Die neueste Version ist v2.1.0. Es handelt sich um eine kostenlose Open-Source-App unter GPL-3.0; die Distributionsdateien und die SHA-256-Prüfsumme finden Sie unter ",
   "で確認できます。": ".",
-  "インストール不要で、ブラウザからすぐに使えます。学習データはこの端末のブラウザ内に保存されます。": "Keine Installation erforderlich – direkt im Browser nutzbar. Die Lerndaten werden im Browser dieses Geräts gespeichert.",
   "署名済みAPK（v2.1.0、versionCode 7）。既公開版と互換の証明書で署名しています。": "Signierte APK (v2.1.0, versionCode 7). Signiert mit einem Zertifikat, das mit der bereits veröffentlichten Version kompatibel ist.",
   "APKを入手": "APK herunterladen",
   "Apple Silicon／Intel対応のuniversal DMG（macOS 13以降）。ad-hoc署名・未Notarizeです。": "Universelle DMG für Apple Silicon / Intel (macOS 13 oder neuer). Ad-hoc signiert, nicht notarisiert.",
@@ -138,5 +137,6 @@
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": " zu lernen begonnen haben, wird diese Seite künftig automatisch hierher weitergeleitet. Falls Sie bereits eine ZIP-/CSV-Datei mit Lernaufzeichnungen exportiert haben, können Sie sie über die Einstellungen der Web-Version hier importieren.",
   "→ Tango pro Web版を開く": "→ Web-Version von Tango pro öffnen",
   "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Vorstellungsseite und Download von Tango pro (yukiorita)",
-  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Enthalten sind chinesischer Einführungswortschatz, englische Wörter und Redewendungen der Stufen Lv.1 bis Lv.8 französischer Wortschatz für Einsteiger, Anfänger und Mittelstufe sowie portugiesischer Wortschatz für Einsteiger, Anfänger und Mittelstufe – insgesamt 23 Sammlungen. Eigene CSV-Dateien können ebenfalls hinzugefügt werden."
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Enthalten sind chinesischer Einführungswortschatz, englische Wörter und Redewendungen der Stufen Lv.1 bis Lv.8 französischer Wortschatz für Einsteiger, Anfänger und Mittelstufe sowie portugiesischer Wortschatz für Einsteiger, Anfänger und Mittelstufe – insgesamt 23 Sammlungen. Eigene CSV-Dateien können ebenfalls hinzugefügt werden.",
+  "インストール不要で、ブラウザからすぐに使えます。Web版の設定からアプリとしてインストールもできます（対応ブラウザのみ。Safariは共有メニューの「ホーム画面に追加」）。学習データはこの端末のブラウザ内に保存されます。": "Keine Installation erforderlich – direkt im Browser nutzbar. Über die Einstellungen der Web-Version lässt sie sich auch als App installieren (nur unterstützte Browser; in Safari über „Zum Home-Bildschirm“ im Teilen-Menü). Die Lerndaten werden im Browser dieses Geräts gespeichert."
 }

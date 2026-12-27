@@ -101,7 +101,6 @@
   "你好,こんにちは,あいさつ,nǐ hǎo": "你好,hello,greeting,nǐ hǎo",
   "最新版はv2.1.0です。GPL-3.0で公開している無料のオープンソースアプリで、配布ファイルとSHA-256チェックサムは": "The latest version is v2.1.0. It is a free, open-source app released under GPL-3.0, and you can check the distribution files and SHA-256 checksums at ",
   "で確認できます。": ".",
-  "インストール不要で、ブラウザからすぐに使えます。学習データはこの端末のブラウザ内に保存されます。": "No installation required — use it right away in your browser. Study data is stored in the browser on this device.",
   "署名済みAPK（v2.1.0、versionCode 7）。既公開版と互換の証明書で署名しています。": "Signed APK (v2.1.0, versionCode 7). Signed with a certificate compatible with previously released versions.",
   "APKを入手": "Get the APK",
   "Apple Silicon／Intel対応のuniversal DMG（macOS 13以降）。ad-hoc署名・未Notarizeです。": "Universal DMG for Apple Silicon and Intel (macOS 13 or later). Ad-hoc signed and not notarized.",
@@ -138,5 +137,6 @@
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", that page will now redirect here automatically. If you have an exported study-record ZIP / CSV file, you can import it from the settings screen of the web version here.",
   "→ Tango pro Web版を開く": "→ Open the Tango pro web version",
   "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Tango pro introduction page and downloads (yukiorita)",
-  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Includes 23 decks in total: introductory Chinese vocabulary, English words and idioms from Lv.1 to Lv.8, French vocabulary at introductory, beginner, and intermediate levels, and Portuguese vocabulary at introductory, beginner, and intermediate levels. You can also add your own CSV files."
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Includes 23 decks in total: introductory Chinese vocabulary, English words and idioms from Lv.1 to Lv.8, French vocabulary at introductory, beginner, and intermediate levels, and Portuguese vocabulary at introductory, beginner, and intermediate levels. You can also add your own CSV files.",
+  "インストール不要で、ブラウザからすぐに使えます。Web版の設定からアプリとしてインストールもできます（対応ブラウザのみ。Safariは共有メニューの「ホーム画面に追加」）。学習データはこの端末のブラウザ内に保存されます。": "No installation required — use it right away in your browser. You can also install it as an app from the Web version's settings (supported browsers only; in Safari, use \"Add to Home Screen\" in the share menu). Study data is stored in the browser on this device."
 }

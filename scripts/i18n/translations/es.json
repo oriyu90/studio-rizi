@@ -101,7 +101,6 @@
   "你好,こんにちは,あいさつ,nǐ hǎo": "你好,hola,saludo,nǐ hǎo",
   "最新版はv2.1.0です。GPL-3.0で公開している無料のオープンソースアプリで、配布ファイルとSHA-256チェックサムは": "La última versión es v2.1.0. Es una aplicación gratuita y de código abierto publicada bajo GPL-3.0; los archivos de distribución y las sumas de comprobación SHA-256 pueden consultarse en ",
   "で確認できます。": ".",
-  "インストール不要で、ブラウザからすぐに使えます。学習データはこの端末のブラウザ内に保存されます。": "No requiere instalación y puede usarse de inmediato desde el navegador. Los datos de aprendizaje se guardan en el navegador de este dispositivo.",
   "署名済みAPK（v2.1.0、versionCode 7）。既公開版と互換の証明書で署名しています。": "APK firmado (v2.1.0, versionCode 7). Está firmado con un certificado compatible con las versiones ya publicadas.",
   "APKを入手": "Obtener el APK",
   "Apple Silicon／Intel対応のuniversal DMG（macOS 13以降）。ad-hoc署名・未Notarizeです。": "DMG universal compatible con Apple Silicon e Intel (macOS 13 o posterior). Firma ad-hoc y no notarizado.",
@@ -138,5 +137,6 @@
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", esa página se redirigirá automáticamente aquí en adelante. Si tiene un archivo ZIP / CSV de registros de aprendizaje ya exportado, puede importarlo desde la pantalla de ajustes de esta versión web.",
   "→ Tango pro Web版を開く": "→ Abrir la versión web de Tango pro",
   "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Página de presentación y descargas de Tango pro (yukiorita)",
-  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Incluye 23 conjuntos en total: vocabulario introductorio de chino, palabras y expresiones en inglés de Lv.1 a Lv.8 vocabulario de francés introductorio, principiante e intermedio y vocabulario de portugués introductorio, principiante e intermedio. También puede añadir su propio CSV."
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Incluye 23 conjuntos en total: vocabulario introductorio de chino, palabras y expresiones en inglés de Lv.1 a Lv.8 vocabulario de francés introductorio, principiante e intermedio y vocabulario de portugués introductorio, principiante e intermedio. También puede añadir su propio CSV.",
+  "インストール不要で、ブラウザからすぐに使えます。Web版の設定からアプリとしてインストールもできます（対応ブラウザのみ。Safariは共有メニューの「ホーム画面に追加」）。学習データはこの端末のブラウザ内に保存されます。": "No requiere instalación y puede usarse de inmediato desde el navegador. También puede instalarse como aplicación desde los ajustes de la versión web (solo navegadores compatibles; en Safari, «Añadir a pantalla de inicio» en el menú Compartir). Los datos de aprendizaje se guardan en el navegador de este dispositivo."
 }
