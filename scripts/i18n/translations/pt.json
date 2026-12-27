@@ -76,7 +76,7 @@
   "データ保存": "Armazenamento de dados",
   "端末内（登録不要）": "No dispositivo (sem cadastro)",
   "概要": "Visão geral",
-  "Tango proは、手元のCSVを単語帳として取り込み、出題から復習、周回までをひとつのアプリで完結させる学習ツールです。標準で20冊の単語帳を搭載しているため、インストール直後から学習を始められます。自作の単語リストも、ファイルまたはテキスト貼り付けで追加でき、最大10万レコードまで扱えます。": "O Tango pro é uma ferramenta de estudo que importa seus arquivos CSV como conjuntos de flashcards e reúne tudo em um único aplicativo, das questões à revisão e às rodadas repetidas. Ele vem com 20 conjuntos integrados, para você começar a estudar logo após instalar. Você também pode adicionar suas próprias listas de palavras por arquivo ou colando texto, com suporte para até 100.000 registros.",
+  "Tango proは、手元のCSVを単語帳として取り込み、出題から復習、周回までをひとつのアプリで完結させる学習ツールです。標準で23冊の単語帳を搭載しているため、インストール直後から学習を始められます。自作の単語リストも、ファイルまたはテキスト貼り付けで追加でき、最大10万レコードまで扱えます。": "O Tango pro é uma ferramenta de estudo que importa seus arquivos CSV como conjuntos de flashcards e reúne tudo em um único aplicativo, das questões à revisão e às rodadas repetidas. Ele vem com 23 conjuntos integrados, para você começar a estudar logo após instalar. Você também pode adicionar suas próprias listas de palavras por arquivo ou colando texto, com suporte para até 100.000 registros.",
   "学習進捗は単語帳ごとに記録され、全単語を学び終えると次の周回へ進みます。記録はすべて端末内に保存され、学習記録ZIPの書き出しと取り込みにより、Web・Android・macOSのあいだで移行できます。": "O progresso de estudo é registrado para cada conjunto e, ao terminar de estudar todas as palavras, você avança para a próxima rodada. Todos os registros ficam salvos no dispositivo e, exportando e importando um ZIP de registros de estudo, é possível transferi-los entre Web, Android e macOS.",
   "開いた学習ノート、進捗表、色分けした単語カード": "Um caderno de estudos aberto, uma tabela de progresso e cartões de palavras coloridos",
   "単語帳ごとに進捗を積み上げ、周回で定着を確認できます。": "Acumule progresso conjunto a conjunto e verifique a retenção por meio de rodadas repetidas.",
@@ -138,5 +138,5 @@
   " で学習を始めた場合、そのページは今後こちらへ自動で転送されます。書き出し済みの学習記録ZIP / CSVファイルがあれば、こちらのWeb版の設定画面から取り込む（インポート）ことができます。": ", essa página passará a redirecionar automaticamente para cá. Se você tiver um arquivo ZIP / CSV de registros de estudo já exportado, poderá importá-lo pela tela de configurações da versão web daqui.",
   "→ Tango pro Web版を開く": "→ Abrir a versão web do Tango pro",
   "→ Tango pro 紹介ページ・ダウンロード（yukiorita）": "→ Página de apresentação e downloads do Tango pro (yukiorita)",
-  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、あわせて20冊を搭載。自分のCSVも追加できます。": "Inclui 20 conjuntos no total: vocabulário introdutório de chinês, palavras e expressões em inglês de Lv.1 a Lv.8 e vocabulário de francês introdutório, iniciante e intermediário. Você também pode adicionar seus próprios arquivos CSV."
+  "中国語入門単語、Lv.1〜Lv.8の英単語・英熟語、フランス語入門・初級・中級単語、ポルトガル語入門・初級・中級単語、あわせて23冊を搭載。自分のCSVも追加できます。": "Inclui 23 conjuntos no total: vocabulário introdutório de chinês, palavras e expressões em inglês de Lv.1 a Lv.8 vocabulário de francês introdutório, iniciante e intermediário e vocabulário de português introdutório, iniciante e intermediário. Você também pode adicionar seus próprios arquivos CSV."
 }
