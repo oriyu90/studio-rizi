@@ -34,6 +34,8 @@ const PAGES = [
   'news/2026-12-26-site-migration/',
   'products/',
   'products/tango-pro/',
+  'products/kizi/',
+  'news/2026-12-31-kizi-product/',
   'tango-pro-migration/',
 ];
 

@@ -17,6 +17,7 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 | `/news/YYYY-MM-DD-slug/` | 記事詳細 | `website/news/YYYY-MM-DD-slug/index.html` |
 | `/products/` | プロダクト一覧（カード） | `website/products/index.html` |
 | `/products/tango-pro/` | Tango pro 詳細（概要・Web版・DL） | `website/products/tango-pro/index.html` |
+| `/products/kizi/` | kizi 詳細（概要・本体リンク） | `website/products/kizi/index.html` |
 | `/about/` | studio-riziについて | `website/about/index.html` |
 | `/tango-pro-migration/` | Tango pro Web版の案内 | `website/tango-pro-migration/index.html` |
 
@@ -36,7 +37,7 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 
 ### プロダクトの追加手順
 
-オーナーが認めたものだけを掲載する。`website/products/<slug>/index.html` を作り（Tango pro のページが雛形）、`website/products/index.html` にカードを追加し、サイドバーの「プロダクト」欄と sitemap にも追加する。
+掲載するプロダクトは、どのプロダクトも個別ページを作るのが確定事項（2026-12-31 オーナー決定）。`website/products/<slug>/index.html` を作り（Tango pro のページが雛形）、`website/products/index.html` にカードを追加し、`scripts/i18n/build.mjs` の `PAGES` に足して10言語生成と sitemap 更新を行う。あわせてニュース記事とトップ／ニュース一覧のカードも追加する。
 
 ## 個人サイト移行（2026-12-26）
 
