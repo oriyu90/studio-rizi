@@ -1,6 +1,6 @@
 // The staging script replaces this token with a content-derived build ID so a
 // new worker is installed whenever any published app asset changes.
-const CACHE = "tango-pro-web-61ede9a4fb859bb0";
+const CACHE = "tango-pro-web-6aed22624e600cc0";
 const BASE = "/projects/tango-pro/web/";
 const APP_SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.webmanifest`, `${BASE}browser-bridge.js`];
 // Content-hashed bundle files are immutable, so they can be served
