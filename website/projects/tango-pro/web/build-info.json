@@ -2,9 +2,9 @@
   "format": "tango-pro-web-build",
   "version": 1,
   "appVersion": "2.1.0-web",
-  "sourceCommit": "6d262bfaeca91f4d7641ad7483f16c318d2984ba",
-  "buildId": "a8a81eeb18b92e8d",
-  "builtAt": "2026-12-31T11:49:43Z",
+  "sourceCommit": "3e6ed623795789633c2339a530ac49cbdc3a9a6e",
+  "buildId": "0349e1aaaa456220",
+  "builtAt": "2026-12-31T17:16:52Z",
   "basePath": "/projects/tango-pro/web/",
   "assets": [
     "11c3491392885707c4a5.wasm",
