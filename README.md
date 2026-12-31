@@ -18,6 +18,7 @@ studio-rizi（スタジオリジ、IT・ウェブ開発の個人事業）の屋�
 | `/products/` | プロダクト一覧（カード） | `website/products/index.html` |
 | `/products/tango-pro/` | Tango pro 詳細（概要・Web版・DL） | `website/products/tango-pro/index.html` |
 | `/products/kizi/` | kizi 詳細（概要・本体リンク） | `website/products/kizi/index.html` |
+| `/products/tools-pro/` | tools-pro 詳細（概要・本体リンク） | `website/products/tools-pro/index.html` |
 | `/about/` | studio-riziについて | `website/about/index.html` |
 | `/tango-pro-migration/` | Tango pro Web版の案内 | `website/tango-pro-migration/index.html` |
 
